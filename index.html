@@ -290,7 +290,7 @@ h3{margin:0; font-family:var(--sans); font-size:16.5px; font-weight:700; letter-
 .job .due .dp{font-size:11px; color:var(--muted-2)}
 .job .due[data-tone="hot"] .dd{color:var(--hot)}
 .job .due[data-tone="warn"] .dd{color:var(--warn)}
-.job .due[data-tone="ok"] .dd{color:var(--ok)}
+.job .due[data-tone="ok"] .dd{color:var(--ink-2)}
 .job .due[data-tone="calm"] .dd{color:var(--muted)}
 .job .foot{grid-column:1/-1; display:flex; gap:7px; align-items:center; margin-top:9px; padding-top:9px; border-top:1px dashed var(--line)}
 .job .foot select{
@@ -470,21 +470,8 @@ h3{margin:0; font-family:var(--sans); font-size:16.5px; font-weight:700; letter-
 .stage{position:relative; background:var(--stage); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:none}
 .stage-img{display:block; width:100%; height:auto; mix-blend-mode:multiply}
 html[data-theme="dark"] .stage-img{mix-blend-mode:screen; filter:grayscale(1) invert(1) brightness(2.05) contrast(1.06)}
-.pin{position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); width:32px; height:32px; border-radius:50%; background:var(--ink); color:var(--bg); font-size:11px; font-weight:700; display:grid; place-items:center; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.26), 0 0 0 3px var(--surface); transition:transform .16s, background .16s; z-index:2; padding:0; line-height:1}
-.pin:hover,.pin:focus-visible{transform:translate(-50%,-50%) scale(1.12); outline:none}
-.pin[data-hot="bbung"]{background:var(--ok); color:var(--ok-ink)}
-.pin[data-hot="routine"]{background:var(--butter); color:#111111; box-shadow:0 3px 10px rgba(0,0,0,.18), 0 0 0 3px var(--surface)}
-.pin .halo{position:absolute; inset:0; border-radius:50%; border:2px solid var(--ok); opacity:0; animation:halo 3.2s infinite; pointer-events:none}
-@keyframes halo{0%{opacity:.6; transform:scale(1)}65%{opacity:0; transform:scale(2.1)}100%{opacity:0; transform:scale(2.1)}}
-.pin .lbl{position:absolute; white-space:nowrap; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow-lg); opacity:0; transition:opacity .16s; pointer-events:none}
-.pin:hover .lbl,.pin:focus-visible .lbl,.pin.on .lbl{opacity:1}
-.pin[data-side="right"] .lbl{left:calc(100% + 7px); top:50%; margin-top:-11px}
-.pin[data-side="left"] .lbl{right:calc(100% + 7px); top:50%; margin-top:-11px}
-.pin[data-side="top"] .lbl{bottom:calc(100% + 7px); left:50%; transform:translateX(-50%)}
-.pin[data-side="bottom"] .lbl{top:calc(100% + 7px); left:50%; transform:translateX(-50%)}
-.bubble{position:absolute; left:65.5%; top:39%; max-width:196px; background:var(--surface); border:1px solid var(--line); border-radius:12px 12px 12px 4px; padding:9px 11px; font-size:11.5px; line-height:1.45; color:var(--ink-2); box-shadow:var(--shadow-lg); z-index:3}
-.bubble b{display:block; font-size:10px; letter-spacing:.08em; color:var(--muted-2); margin-bottom:2px; font-weight:700}
-.bubble::after{content:""; position:absolute; left:14px; bottom:-7px; width:12px; height:12px; background:inherit; border-right:1px solid var(--line); border-bottom:1px solid var(--line); transform:rotate(45deg)}
+/* 일러스트 위에는 아무것도 얹지 않는다 — 오늘의 비서실은 범례 칩(아래)으로만 고른다 */
+.bubble{display:none}
 /* 클로버 뿡빵이 + 모니터 화면 애니메이션 */
 .clover-anchor{position:absolute; left:58.7%; top:53.2%; width:9%; transform:translate(-50%,-50%); z-index:1; pointer-events:none}
 .clover-float{display:block; transform-origin:50% 88%; animation:clover-float 4.8s ease-in-out infinite}
@@ -516,11 +503,9 @@ html[data-theme="dark"] .stage-img{mix-blend-mode:screen; filter:grayscale(1) in
 .mon-sparks i:nth-child(3){left:70%; animation-delay:1.7s}
 @keyframes mon-spark{0%{opacity:0; transform:translateY(0) scale(.5)}18%{opacity:.75; transform:translateY(-50%) scale(1)}62%{opacity:.4; transform:translateY(-170%) scale(.78)}100%{opacity:0; transform:translateY(-240%) scale(.45)}}
 .office-legend{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
-.office-legend button{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:5px 10px 5px 6px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); transition:all .15s}
-.office-legend button b{width:16px; height:16px; border-radius:50%; background:var(--bg-soft); border:1px solid var(--line-2); color:var(--ink); font-size:9.5px; display:grid; place-items:center; font-weight:700}
-.office-legend button:hover{border-color:var(--line-2)}
-.office-legend button[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:600}
-.office-legend button[aria-pressed="true"] b{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.office-legend button{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:6px 13px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); transition:all .15s}
+.office-legend button:hover{border-color:var(--line-2); color:var(--ink)}
+.office-legend button[aria-pressed="true"]{border-color:var(--accent); background:var(--accent); color:var(--accent-ink); font-weight:600}
 .office-panel{display:grid; gap:9px; align-content:start; padding-top:2px}
 .op-title{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; letter-spacing:-.01em}
 .op-title .dot{width:7px; height:7px; border-radius:50%; background:var(--hot); flex:0 0 auto}
@@ -536,7 +521,7 @@ html[data-theme="dark"] .stage-img{mix-blend-mode:screen; filter:grayscale(1) in
 .op-btn:hover{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
 .op-btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:600}
 .op-btn.primary:hover{filter:brightness(1.08); color:var(--accent-ink)}
-@media(max-width:920px){ .office-body{grid-template-columns:1fr; gap:14px} .bubble{display:none} }
+@media(max-width:920px){ .office-body{grid-template-columns:1fr; gap:14px} }
 
 /* footer + toast + modal */
 footer{padding:26px 0 40px; border-top:1px solid var(--line); margin-top:40px; color:var(--muted-2); font-size:11.5px; line-height:1.7}
@@ -585,7 +570,6 @@ footer b{color:var(--muted); font-weight:600}
   .sess .cols{grid-template-columns:1fr}
   .office-body{grid-template-columns:1fr; gap:14px}
   .bubble{display:none}
-  .pin{width:26px; height:26px; font-size:9.5px}
   .office-legend button{font-size:11px}
   main{padding:18px 0 30px}
   .card{padding:16px; border-radius:14px}
@@ -1234,27 +1218,10 @@ footer b{color:var(--muted); font-weight:600}
   }
   function renderOffice() {
     var stage = $("#officeStage");
-    if (stage && !stage.dataset.pins) {
-      (D.office && D.office.pins ? D.office.pins : []).forEach(function (p, i) {
-        var b = document.createElement("button");
-        b.className = "pin";
-        b.dataset.hot = p.key;
-        b.dataset.side = p.side || "right";
-        b.setAttribute("aria-label", p.label);
-        b.style.left = p.x + "%";
-        b.style.top = p.y + "%";
-        b.innerHTML = (p.key === "bbung" ? '<span class="halo"></span>' : "") + (i + 1) + '<span class="lbl">' + esc(p.label) + "</span>";
-        b.addEventListener("click", function () { officeKey = p.key; set("office", p.key); renderOffice(); });
-        stage.appendChild(b);
-      });
-      stage.dataset.pins = "1";
-    }
-    $$("#officeStage .pin").forEach(function (b) {
-      b.classList.toggle("on", b.dataset.hot === officeKey);
-    });
+    if (stage) stage.dataset.pins = "1";
     var pins = (D.office && D.office.pins) || [];
-    $("#officeLegend").innerHTML = pins.map(function (p, i) {
-      return '<button data-hot="' + esc(p.key) + '" aria-pressed="' + (p.key === officeKey) + '"><b>' + (i + 1) + "</b>" + esc(p.label) + "</button>";
+    $("#officeLegend").innerHTML = pins.map(function (p) {
+      return '<button data-hot="' + esc(p.key) + '" aria-pressed="' + (p.key === officeKey) + '">' + esc(p.label) + "</button>";
     }).join("");
     $$("#officeLegend button").forEach(function (b) {
       b.addEventListener("click", function () { officeKey = b.dataset.hot; set("office", officeKey); renderOffice(); });
