@@ -469,7 +469,12 @@ footer b{color:var(--muted); font-weight:600}
 .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:600}
 .chip[aria-pressed="true"]:last-child{border-right-color:var(--ink)}
 .toggle{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--muted); cursor:pointer; user-select:none}
-.toggle input{accent-color:var(--ink); width:13px; height:13px}
+.toggle input{
+  appearance:none; -webkit-appearance:none; width:13px; height:13px; margin:0; flex:0 0 auto;
+  border:1px solid var(--line-2); background:none; cursor:pointer; transition:background .15s, border-color .15s;
+}
+.toggle input:hover{border-color:var(--ink)}
+.toggle input:checked{background:var(--ink); border-color:var(--ink)}
 
 /* job rows */
 .job{
