@@ -1369,6 +1369,7 @@ footer b{color:var(--muted); font-weight:600}
     var cv = crewFor(key), el = cv ? $("#cv-" + cv.key) : null;
     if (!cv || !el) return;
     var my = ++reportSeq;                       /* 이 보고가 아직 최신인지 확인하는 표 */
+    if (reportingCrew === cv.key && el.classList.contains("is-reporting")) return;  /* 같은 비서를 또 눌러도 보고를 끊지 않는다 */
     if (reportingCrew && reportingCrew !== cv.key) {
       clearTimeout(cvTimers[reportingCrew]);
       cvSendHome(reportingCrew, true);
