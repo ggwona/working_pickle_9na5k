@@ -227,7 +227,7 @@ h3{font-size:clamp(17px,1.7vw,21px); letter-spacing:-.035em}
 .stage{position:relative; background:var(--stage); border:1px solid var(--line); overflow:hidden}
 .stage-img{display:block; width:100%; height:auto; mix-blend-mode:multiply}
 .boss-tag{
-  position:absolute; left:66.6%; top:61.0%; transform:translate(-50%,-50%); z-index:2; pointer-events:none;
+  position:absolute; left:66.4%; top:71.6%; transform:translate(-50%,-50%); z-index:2; pointer-events:none;
   font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
   color:var(--ink); background:var(--bg); border:1px solid var(--line-2); padding:2px 6px;
 }
@@ -1222,7 +1222,7 @@ footer b{color:var(--muted); font-weight:600}
   var REPORT_SPOT = { l: 55.0, t: 68.6, w: 6.9 };
   var CREW_KEY = { schedule: "schedule", career: "career", housing: "housing", english: "english", creator: "creator" };
   var JUMP_KEY = { career: "jobs", housing: "housing", english: "english", creator: "creator", schedule: "today" };
-  var cvTimers = {}, reporting = null, autoIdx = 0, loopT = null, manualUntil = 0;
+  var cvTimers = {}, reportingCrew = null, reportSeq = 0, autoIdx = 0, loopT = null, manualUntil = 0;
 
   function crewBy(key) {
     for (var i = 0; i < CREW.length; i++) if (CREW[i].key === key) return CREW[i];
@@ -1265,12 +1265,12 @@ footer b{color:var(--muted); font-weight:600}
       var bs = boxOf("schedule"), items2 = bs ? boxItems(bs) : [];
       var calls = items2.filter(function (it) { return it.tag === "전화" || /전화/.test(it.title); });
       var c0 = calls[0] || items2[0] || null;
-      o.line = c0 ? (c0.lead ? c0.lead + " " : "") + c0.title + (c0.meta ? " (" + shortText(String(c0.meta).split(" · ")[0], 18) + ")" : "") : "오늘 예약된 영어 통화 없음";
+      o.line = c0 ? (c0.lead ? c0.lead + " " : "") + c0.title + (c0.sub || c0.meta ? " (" + shortText(String(c0.sub || c0.meta).split(" · ")[0], 18) + ")" : "") : "오늘 예약된 영어 통화 없음";
       o.act = "영어 노트 보기";
       o.copy = "지난 통화에서 틀린 표현만 다시 연습하게 정리해줘";
     } else if (key === "creator") {
       var picks = (D.creator && D.creator.trial && D.creator.trial.picks) || [];
-      var zero = picks.filter(function (p) { return /신청\s*0명/.test(p.note || ""); }).map(function (p) { return firstWord(p.title); });
+      var zero = picks.filter(function (p) { return /신청\s*0명/.test(p.note || ""); }).map(function (p) { return firstWord(p.title).replace(/(카페|식당|점)$/, ""); });
       o.line = "레뷰 " + picks.length + "건 추천";
       if (zero.length) o.line += " · " + zero.slice(0, 2).join("·") + " 아직 0명";
       o.act = "체험단 탭 보기";
@@ -1365,8 +1365,12 @@ footer b{color:var(--muted); font-weight:600}
   function cvReport(key) {
     var cv = crewFor(key), el = cv ? $("#cv-" + cv.key) : null;
     if (!cv || !el) return;
-    if (reporting && reporting !== key) cvSendHome(CREW_KEY[reporting] || reporting, true);
-    reporting = key;
+    var my = ++reportSeq;                       /* 이 보고가 아직 최신인지 확인하는 표 */
+    if (reportingCrew && reportingCrew !== cv.key) {
+      clearTimeout(cvTimers[reportingCrew]);
+      cvSendHome(reportingCrew, true);
+    }
+    reportingCrew = cv.key;
     hideBubble();
     el.classList.remove("is-reporting");
     el.classList.add("is-walking");
@@ -1375,16 +1379,18 @@ footer b{color:var(--muted); font-weight:600}
     renderOffice({ key: key, phase: "walking" });
     clearTimeout(cvTimers[cv.key]);
     cvTimers[cv.key] = setTimeout(function () {
+      if (my !== reportSeq) return;
       el.classList.remove("is-walking");
       el.classList.add("is-reporting");
       spotOn(true);
       renderOffice({ key: key, phase: "report" });
       showBubble(briefOf(key), REPORT_SPOT);
       cvTimers[cv.key] = setTimeout(function () {
+        if (my !== reportSeq) return;
         cvSendHome(cv.key);
         hideBubble();
         spotOn(false);
-        if (reporting === key) reporting = null;
+        if (reportingCrew === cv.key) reportingCrew = null;
         renderOffice({ key: key, phase: "work" });
       }, 4000);
     }, 1700);
@@ -1396,7 +1402,7 @@ footer b{color:var(--muted); font-weight:600}
   function scheduleLoop(delay) {
     clearTimeout(loopT);
     loopT = setTimeout(function () {
-      if (reporting || Date.now() < manualUntil) { scheduleLoop(1400); return; }
+      if (reportingCrew || Date.now() < manualUntil) { scheduleLoop(1400); return; }
       var seq = ["schedule", "housing", "english", "creator", "career"];
       cvReport(seq[autoIdx % seq.length]);
       autoIdx++;
