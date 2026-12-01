@@ -513,7 +513,7 @@ html[data-theme="dark"] .stage-img{mix-blend-mode:screen; filter:grayscale(1) in
 .monitor::before{content:""; position:absolute; inset:-50%; border-radius:50%; background:radial-gradient(closest-side, rgba(92,184,116,.16), rgba(92,184,116,0) 70%); animation:mon-glow 6s ease-in-out infinite}
 @keyframes mon-glow{0%,100%{opacity:.35; transform:scale(.95)}50%{opacity:.9; transform:scale(1.05)}}
 .mon-sheen{position:absolute; inset:0; overflow:hidden; border-radius:14%/10%}
-.mon-sweep{position:absolute; left:-45%; right:-45%; height:60%; background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.6) 48%, rgba(255,255,255,0) 100%); animation:mon-sweep 7s ease-in-out infinite}
+.mon-sweep{position:absolute; left:-45%; right:-45%; height:60%; background:linear-gradient(100deg, rgba(150,240,190,0) 0%, rgba(150,240,190,.75) 48%, rgba(150,240,190,0) 100%); animation:mon-sweep 7s ease-in-out infinite}
 @keyframes mon-sweep{0%{top:-70%; opacity:0}12%{opacity:.85}55%{top:110%; opacity:.85}64%,100%{top:110%; opacity:0}}
 .mon-sparks{position:absolute; left:0; top:0; width:100%; height:0}
 .mon-sparks i{position:absolute; top:0; width:9%; aspect-ratio:1; border-radius:50%; background:#6ec98a; box-shadow:0 0 5px rgba(110,201,138,.45); opacity:0; animation:mon-spark 5.6s ease-out infinite}
@@ -1205,7 +1205,7 @@ footer b{color:var(--muted); font-weight:600}
     L.push("■ 오늘 일정");
     if (!D.todayAgenda.length) L.push("- 없음");
     D.todayAgenda.forEach(function (a) {
-      L.push("- " + (a.time || "—") + " " + a.title + (a.sub ? " · " + a.sub : ""));
+      L.push("- " + (a.time || "—") + " " + a.title + (a.sub ? " (" + a.sub + ")" : ""));
     });
     L.push("");
     L.push("■ 한 줄 정리");
