@@ -128,7 +128,6 @@ header.top{
   padding:11px 18px; border-right:1px solid var(--line); background:none;
   font-size:12.5px; color:var(--muted); letter-spacing:-.01em; transition:background .15s, color .15s;
 }
-.tab:first-child{padding-left:0}
 .tab .no{font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:var(--muted-2)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink); color:var(--bg); font-weight:700}
@@ -216,7 +215,7 @@ h3{font-size:clamp(17px,1.7vw,21px); letter-spacing:-.035em}
 .live i{width:5px; height:5px; background:var(--ok); flex:0 0 auto; animation:live 2.8s steps(1,end) infinite}
 @keyframes live{0%,60%{opacity:1}61%,100%{opacity:.2}}
 .office-body{
-  display:grid; grid-template-columns:1.42fr .58fr; gap:clamp(18px,2.6vw,40px); padding:18px 0 0;
+  display:grid; grid-template-columns:minmax(0,560px) minmax(0,1fr); gap:clamp(18px,2.6vw,40px); padding:18px 0 0;
   align-items:start;
 }
 .stage{position:relative; background:var(--stage); border:1px solid var(--line); overflow:hidden}
@@ -277,9 +276,8 @@ html[data-theme="dark"] .stage-img{mix-blend-mode:screen; filter:grayscale(1) in
   color:var(--muted); border-right:1px solid var(--line); background:none;
   transition:background .15s, color .15s;
 }
-.office-legend button:first-child{padding-left:0}
 .office-legend button:hover{color:var(--ink)}
-.office-legend button[aria-pressed="true"]{background:var(--ink); color:var(--bg); font-weight:600; padding-left:14px}
+.office-legend button[aria-pressed="true"]{background:var(--ink); color:var(--bg); font-weight:600}
 .office-panel{
   display:grid; gap:10px; align-content:start; border-top:1.5px solid var(--rule); padding-top:13px;
 }
@@ -932,7 +930,7 @@ footer b{color:var(--muted); font-weight:600}
     });
   }
   function pad(n) { return String(n).padStart(2, "0"); }
-  function pd(s) { if (!s) return null; var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function pd(s) { if (!s) return null; var p = String(s).split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2]); return isNaN(d.getTime()) ? null : d; }
   var NOW = new Date();
   var TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
