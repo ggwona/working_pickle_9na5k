@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>거나의 대시보드</title>
-<meta name="description" content="거나님의 채용·청약·영어·콘텐츠·일정을 한눈에 보는 개인 대시보드">
+<meta name="description" content="거나님의 오늘 확인할 것 — 일정·채용·청약·체험단·대기 건을 한 박스씩">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="뿡빵이 비서실">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111111'/%3E%3Ctext x='90' y='122' font-size='96' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,sans-serif'%3E%E1%84%80%3C/text%3E%3C/svg%3E">
 <style>
+
 /* ---------- tokens ---------- */
 :root{
   --bg:#ffffff; --bg-soft:#f6f6f6; --surface:#ffffff; --surface-2:#f6f6f6;
@@ -612,6 +613,94 @@ footer b{color:var(--muted); font-weight:600}
   .house .price small{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ---------- 오늘의 박스 (2026-12 개편) ---------- */
+.box{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:18px 18px 14px; box-shadow:var(--shadow); margin-bottom:14px;
+}
+.box[data-tone="hot"]{border-left:2px solid var(--hot)}
+.box[data-tone="warn"]{border-left:2px solid var(--line-2)}
+.box-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:2px}
+.box-head .eyebrow{margin-bottom:4px}
+.box-head h3{font-size:17px}
+.box-hint{font-size:12.5px; color:var(--muted); margin:2px 0 0}
+.box-note{font-size:12.5px; color:var(--ink-2); background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:8px 11px; margin-top:10px}
+.b-items{display:grid; margin-top:8px}
+.b-item{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:start; padding:11px 0; border-top:1px dashed var(--line)}
+.b-item:first-child{border-top:0; padding-top:6px}
+.b-item .lead{
+  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:600;
+  color:var(--ink-2); white-space:nowrap; padding-top:2px; min-width:38px;
+}
+.b-item .lead[data-tone="hot"]{color:var(--hot)}
+.b-item .lead[data-tone="today"]{color:var(--ink)}
+.b-item .lead[data-tone="calm"]{color:var(--muted-2)}
+.b-item .tt{font-size:14px; font-weight:650; letter-spacing:-.012em; line-height:1.42}
+.b-item .ss{font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.5}
+.b-item .mm{font-size:11.5px; color:var(--muted-2); margin-top:3px; line-height:1.5}
+.b-item .rt{display:flex; flex-direction:column; align-items:flex-end; gap:6px}
+.b-item .lnk{font-size:11.5px; color:var(--accent); background:var(--accent-soft); border-radius:7px; padding:3px 8px; white-space:nowrap}
+.b-item .lnk:hover{background:var(--accent); color:var(--accent-ink)}
+.b-item .cbx{
+  width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-2); display:grid; place-items:center;
+  color:transparent; font-size:11px; flex:0 0 auto; transition:all .15s; background:var(--surface);
+}
+.b-item .cbx:hover{border-color:var(--accent)}
+.b-item.done .cbx{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.b-item.done .tt{color:var(--muted-2); text-decoration:line-through; text-decoration-thickness:1px}
+.b-item.done .ss,.b-item.done .mm{opacity:.6}
+.box-empty{
+  display:flex; gap:9px; align-items:flex-start; background:var(--surface-2); border:1px dashed var(--line-2);
+  border-radius:var(--radius-sm); padding:11px 13px; font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.55;
+}
+.box-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
+.box-links a{
+  display:inline-flex; align-items:center; gap:5px; font-size:12px; padding:6px 11px; border-radius:9px;
+  border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); transition:all .15s;
+}
+.box-links a:hover{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+/* 업무 요청 프롬프트 — 박스마다 하단에 붙는다 */
+.prompts{margin-top:12px; border-top:1px solid var(--line); padding-top:11px}
+.prompts .pl{
+  display:flex; align-items:center; gap:6px; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted-2); font-weight:700; margin-bottom:7px;
+}
+.prompt{
+  display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; width:100%; text-align:left;
+  border:1px solid var(--line); border-radius:10px; background:var(--surface-2); padding:9px 11px; margin-bottom:6px;
+  transition:all .15s;
+}
+.prompt:last-child{margin-bottom:0}
+.prompt:hover{border-color:var(--accent); background:var(--accent-soft)}
+.prompt:active{transform:scale(.997)}
+.prompt .pt{font-size:12.5px; color:var(--ink-2); line-height:1.45}
+.prompt .pc{
+  font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:3px 9px;
+  white-space:nowrap; background:var(--surface);
+}
+.prompt:hover .pc{border-color:var(--accent); color:var(--accent); background:var(--surface)}
+.cmd{border:0; background:none; padding:0; margin-top:16px}
+.cmd-head{display:none}
+@media(max-width:760px){
+  .b-item{grid-template-columns:auto 1fr}
+  .b-item .rt{grid-column:1/-1; flex-direction:row; justify-content:flex-end; flex-wrap:wrap; margin-top:2px}
+  .prompt{grid-template-columns:1fr; gap:5px}
+  .prompt .pc{justify-self:flex-start}
+}
+@media(max-width:760px){ .bottom-nav{grid-template-columns:repeat(5,1fr)} }
+/* 이력서·포트폴리오 드라이브 바로가기 (채용 탭 최상단) */
+.doc-links{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px}
+.doc-links a{
+  display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; padding:10px 15px;
+  border-radius:11px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink);
+  transition:filter .15s, transform .15s;
+}
+.doc-links a.ghost{background:var(--surface); color:var(--accent); border-color:var(--line-2)}
+.doc-links a:hover{filter:brightness(1.06); transform:translateY(-1px)}
+.job .link.copy{border-color:var(--line-2); background:var(--surface-2); color:var(--ink-2)}
+.job .link.copy:hover{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+@media(max-width:760px){ .job .foot{flex-wrap:wrap} }
 </style>
 </head>
 <body>
@@ -630,7 +719,7 @@ footer b{color:var(--muted); font-weight:600}
         <button class="icon-btn" id="btnHelp" title="사용 안내" aria-label="사용 안내">?</button>
       </div>
     </div>
-    <div class="dday-row" id="ddayRow"></div>
+    <div class="dday-row" id="todayStrip"></div>
     <nav class="tabs" id="tabs" role="tablist"></nav>
   </div>
 </header>
@@ -638,8 +727,8 @@ footer b{color:var(--muted); font-weight:600}
 <main class="wrap">
   <div id="staleNote"></div>
 
-  <!-- ================= 한눈에 보기 ================= -->
-  <section class="panel active" id="tab-overview" role="tabpanel">
+  <!-- ================= 오늘 ================= -->
+  <section class="panel active" id="tab-today" role="tabpanel">
     <section class="office" aria-label="뿡빵이 비서실">
       <div class="office-top">
         <div>
@@ -704,52 +793,24 @@ footer b{color:var(--muted); font-weight:600}
       </div>
     </section>
 
-    <div class="grid-2">
-      <div class="card">
-        <span class="eyebrow">오늘</span>
-        <h2 id="todayTitle"></h2>
-        <ul class="agenda" id="agendaList"></ul>
-      </div>
-      <div class="card">
-        <span class="eyebrow">지금 상태</span>
-        <h2>한 줄 정리</h2>
-        <ul class="brief" id="briefList"></ul>
-      </div>
-    </div>
-
-    <div class="stats" id="statGrid"></div>
-
-    <section class="block">
-      <div class="block-head">
-        <h3>요즘 챙겨드리는 것</h3>
-        <p class="hint">자동으로 도는 루틴이에요</p>
-      </div>
-      <div class="card"><div id="routineList"></div></div>
-    </section>
-
-    <section class="block">
-      <div class="block-head">
-        <h3>이번 주</h3>
-        <p class="hint">날짜를 누르면 일정 탭에서 자세히 보여요</p>
-      </div>
-      <div class="week" id="weekStrip"></div>
-    </section>
-
-    <div class="cmd" data-cmd="overview"></div>
+    <div id="headline"></div>
+    <div id="todayBoxes"></div>
   </section>
 
-  <!-- ================= 채용·취업 ================= -->
+  <!-- ================= 채용 ================= -->
   <section class="panel" id="tab-jobs" role="tabpanel">
+    <div class="doc-links" id="docsLinks"></div>
+
     <div class="grid-2">
       <div class="card">
         <span class="eyebrow">결과 대기</span>
-        <h2>지원한 곳</h2>
+        <h3>지원한 곳</h3>
         <div class="list" id="waitingList" style="margin-top:12px"></div>
         <div id="closedList" style="margin-top:14px"></div>
       </div>
       <div class="card">
         <span class="eyebrow">받은 제안</span>
-        <h2>답변할 것</h2>
+        <h3>답변할 것</h3>
         <div class="list" id="offerList" style="margin-top:12px"></div>
       </div>
     </div>
@@ -800,18 +861,18 @@ footer b{color:var(--muted); font-weight:600}
     <div class="cmd" data-cmd="jobs"></div>
   </section>
 
-  <!-- ================= 주택청약 ================= -->
+  <!-- ================= 청약 ================= -->
   <section class="panel" id="tab-housing" role="tabpanel">
     <div class="card">
       <span class="eyebrow">조건</span>
-      <h2>지금 보는 기준</h2>
+      <h3>지금 보는 기준</h3>
       <div class="level" id="criteria" style="margin-top:12px"></div>
       <p class="hint" style="margin-top:12px">가격 뱃지는 분양가 기준 추정이에요. 실제 필요 현금은 계약금·중도금 조건에 따라 달라져요.</p>
     </div>
 
     <section class="block">
       <div class="block-head">
-        <h3>최근 공고</h3>
+        <h3>공고 목록</h3>
         <p class="hint" id="houseCount"></p>
       </div>
       <div class="toolbar">
@@ -822,11 +883,6 @@ footer b{color:var(--muted); font-weight:600}
       <div class="list" id="houseList"></div>
     </section>
 
-    <section class="block">
-      <div class="block-head"><h3>12월 접수 일정</h3><p class="hint">접수일·계약일 기준</p></div>
-      <div class="card"><ul class="glance" id="houseGlance"></ul></div>
-    </section>
-
     <div class="cmd" data-cmd="housing"></div>
   </section>
 
@@ -834,7 +890,7 @@ footer b{color:var(--muted); font-weight:600}
   <section class="panel" id="tab-english" role="tabpanel">
     <div class="card">
       <div class="block-head" style="margin-bottom:10px">
-        <div><span class="eyebrow">전화 영어</span><h2>레벨과 진행 방식</h2></div>
+        <div><span class="eyebrow">전화 영어</span><h3>레벨과 오늘 회차</h3></div>
         <span class="pill" data-tone="accent" id="enCount"></span>
       </div>
       <div class="level" id="enLevel"></div>
@@ -855,69 +911,28 @@ footer b{color:var(--muted); font-weight:600}
     <div class="cmd" data-cmd="english"></div>
   </section>
 
-  <!-- ================= 체험단·SNS·블로그 ================= -->
+  <!-- ================= 콘텐츠 ================= -->
   <section class="panel" id="tab-creator" role="tabpanel">
     <div class="card">
-      <span class="eyebrow">플랫폼</span>
-      <h2>연결 상태</h2>
-      <div class="plat" id="platList" style="margin-top:10px"></div>
+      <div class="block-head" style="margin-bottom:10px">
+        <div><span class="eyebrow">체험단</span><h3>오늘의 추천</h3></div>
+        <span class="pill" id="trialCount"></span>
+      </div>
+      <div id="trialPicks"></div>
     </div>
 
     <section class="block">
-      <div class="block-head"><h3>체험단 신청</h3><p class="hint">하루 5개씩 확인하는 방식</p></div>
+      <div class="block-head"><h3>관심분야</h3><p class="hint">골라 두면 후보를 맞춰 올려요</p></div>
       <div class="card" id="trialCard"></div>
-    </section>
-
-    <section class="block">
-      <div class="block-head"><h3>무신사 스냅 · 지그재그 에픽</h3><p class="hint" id="snapSlots"></p></div>
-      <div class="card" id="snapCard"></div>
-    </section>
-
-    <section class="block">
-      <div class="block-head"><h3>네이버 블로그 (매주 일요일)</h3><p class="hint" id="blogNext"></p></div>
-      <div class="card" id="blogCard"></div>
     </section>
 
     <div class="cmd" data-cmd="creator"></div>
   </section>
 
-  <!-- ================= 일정·할일 ================= -->
-  <section class="panel" id="tab-todo" role="tabpanel">
-    <div class="cal">
-      <div class="card">
-        <div class="block-head" style="margin-bottom:10px">
-          <h3 id="calTitle"></h3>
-          <p class="hint">색 점 = 청약·업무·건강·행정</p>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
-      <div class="card">
-        <span class="eyebrow">선택한 날</span>
-        <h2 id="calSelTitle" style="font-size:16px"></h2>
-        <div class="cal-events" id="calEvents" style="margin-top:12px"></div>
-      </div>
-    </div>
-
-    <section class="block">
-      <div class="block-head">
-        <h3>할 일</h3>
-        <p class="hint" id="todoCount"></p>
-      </div>
-      <div class="card" id="todoCard"></div>
-    </section>
-
-    <section class="block">
-      <div class="block-head"><h3>자동 알림</h3><p class="hint">등록된 루틴과 다음 실행</p></div>
-      <div class="card"><div id="routineList2"></div></div>
-    </section>
-
-    <div class="cmd" data-cmd="todo"></div>
-  </section>
-
   <footer>
     <div><b id="footStamp"></b></div>
-    <div>D-day는 이 페이지를 연 날짜 기준으로 계산해요. 체크·메모·관심분야 선택은 이 브라우저에만 저장됩니다.</div>
-    <div>공고·일정은 확인 시점 기준이라 그 뒤에 바뀔 수 있어요. 중요한 건 채팅으로 한 번 더 확인해 주세요.</div>
+    <div>D-day는 이 페이지를 연 날짜 기준으로 계산해요. 체크·관심분야 선택은 이 브라우저에만 저장됩니다.</div>
+    <div>일정은 구글 캘린더, 할 일은 구글 Tasks에서 읽어 와요. 공고·일정은 확인 시점 기준이라 그 뒤에 바뀔 수 있어요.</div>
   </footer>
 </main>
 
@@ -929,11 +944,11 @@ footer b{color:var(--muted); font-weight:600}
     <h3>이 대시보드 쓰는 법</h3>
     <p>인터넷 없이 열리는 파일 하나예요. 데스크톱 브라우저에서 열거나, 아이폰 사파리에서 열고 <b>공유 → 홈 화면에 추가</b>를 하면 앱처럼 전체 화면으로 열립니다.</p>
     <ol>
-      <li><b>보기</b> — 위 탭으로 채용·청약·영어·콘텐츠·일정을 넘겨요. 폰에서는 아래 탭을 눌러요.</li>
-      <li><b>기록</b> — 지원 상태, 메모, 체크는 이 브라우저에 저장돼요. 파일을 새로 받으면 브라우저에 따라 초기화될 수 있으니, 중요한 메모는 채팅에도 남겨 주세요.</li>
-      <li><b>비서실 핀</b> — 뿌뿅이·브리핑·서류·핀보드·알림을 누르면 그 업무로 바로 들어가고, 오른쪽(폰에선 아래)에 요약이 바뀌어요.</li>
-      <li><b>명령</b> — 각 탭 아래 <b>채팅으로 시키기</b>를 누르면 문장이 복사돼요. 그대로 채팅에 붙여넣으면 제가 처리해요.</li>
-      <li><b>업데이트</b> — 아침 브리핑 시간에 맞춰 이 파일을 새 내용으로 다시 만들어 드리는 방식이에요. 원하시면 그 루틴을 등록할게요.</li>
+      <li><b>오늘 탭</b> — 그날 확인·결정·실행할 것만 주제별 박스 하나씩 모았어요. 연결 상태나 정기 루틴 설명은 넣지 않습니다.</li>
+      <li><b>프롬프트 복사</b> — 각 박스 맨 아래 <b>업무 요청 프롬프트</b>에서 한 줄을 누르면 그대로 복사돼요. 피클 채팅에 붙여넣으면 제가 처리해요.</li>
+      <li><b>일정·할 일</b> — 일정은 구글 캘린더, 할 일은 구글 Tasks에서 읽어 옵니다. 박스의 바로가기로 바로 열 수 있어요.</li>
+      <li><b>기록</b> — 체크와 관심분야 선택은 이 브라우저에 저장돼요. 파일을 새로 받으면 초기화될 수 있으니 중요한 메모는 채팅에도 남겨 주세요.</li>
+      <li><b>업데이트</b> — 매일 오전 10시에 그날 내용으로 새로 만들어 드려요.</li>
     </ol>
     <p class="hint">숫자와 날짜는 페이지를 열 때마다 오늘 기준으로 다시 계산됩니다.</p>
     <button class="close" id="modalClose">닫기</button>
@@ -941,12 +956,12 @@ footer b{color:var(--muted); font-weight:600}
 </div>
 
 <noscript><div style="padding:20px;font-family:sans-serif">이 대시보드는 자바스크립트가 켜져 있어야 보여요.</div></noscript>
-<script type="application/json" id="geona-data">{"asOf":"2026-12-01","asOfLabel":"2026-12-01 (화) 10:56","owner":"거나","version":1,"ddays":[{"label":"어반플레이 지원 마감","date":"2026-12-01","tone":"hot","note":"지원 여부 미정"},{"label":"수영 첫 수업","date":"2026-12-01","time":"20:00","tone":"today","note":"상급1 · 임병일"},{"label":"영어 전화 10회차","date":"2026-12-01","time":"21:20","tone":"today","note":"어제 연기분"},{"label":"청약 접수 (청량리·금정역)","date":"2026-12-02","tone":"warn","note":"09:00~17:30"},{"label":"MYBOX 휴면 알림","date":"2026-12-03","tone":"warn","note":"휴면 전환 12/10"},{"label":"고성디자인 제안 답변","date":"2026-12-11","tone":"calm","note":"인크루트 스마트매칭"},{"label":"듀오링고 해지 알림","date":"2026-12-27","tone":"calm","note":"12/29 자동갱신"}],"briefLines":[{"k":"오늘","v":"20:00 수영 첫 수업, 21:20 영어 10회차. 둘 다 저녁에 몰려 있어요."},{"k":"결정","v":"어반플레이 공간 기획자 공고가 오늘 마감입니다. 지원 여부만 정하면 나머지는 제가 준비해요."},{"k":"청약","v":"내일(12/2)은 청량리 롯데캐슬 하이루체와 금정역 개성로니엘 5차 접수일. 둘 다 17:30 마감."},{"k":"챙길 것","v":"12/3 MYBOX, 12/10 휴면 전환."}],"todayAgenda":[{"time":"20:00","end":"20:50","title":"수영 · 저녁수영_B20(상급1) 임병일","sub":"강서구민올림픽체육센터 · 12월 첫 수업","kind":"fixed"},{"time":"21:20","end":"","title":"영어 전화 10회차","sub":"어제 피로로 연기한 회차 · 통화 후 복습 메시지","kind":"routine"},{"time":"17:30","end":"","title":"청약 접수 마감 — 향남역 그로브·이천 서희·더샵 퍼스트월드","sub":"발표일이 12/4로 같아 1인 1건만 신청 가능","kind":"deadline"},{"time":"—","end":"","title":"어반플레이 [공간OS팀] 공간 기획자 마감","sub":"사람인 55187180 · 직접 스크랩한 공고","kind":"deadline"}],"routines":[{"name":"☀️ 아침 브리핑","when":"매일 09:05","state":"운영 중","next":"12/02 09:05","note":"매일 10:00 1회 통합으로 바꾸는 중 — 아직 09:05에 나갑니다","tone":"warn"},{"name":"🏠 청약 공고 확인","when":"매일 10:05","state":"운영 중","next":"12/02 10:05","note":"수도권 분양 공고만 · 신규/임박 건만 알림","tone":"ok"},{"name":"💼 채용공고 추천","when":"매주 월 12:30","state":"운영 중","next":"12/07 12:30","note":"공간기획·인테리어·전시·VMD 트랙","tone":"ok"},{"name":"📞 영어 전화","when":"매일 21:20","state":"운영 중","next":"12/01 21:20","note":"10회차 · 중급 속도로 진행","tone":"ok"},{"name":"📸 무신사 스냅 룩북","when":"월·수·금 21:35","state":"운영 중","next":"12/02 21:35","note":"4번째 사진 대기 · 지그재그 에픽 동시 업로드","tone":"ok"},{"name":"💼 이직 결과 메일 확인","when":"1시간마다","state":"운영 중","next":"계속","note":"서류 결과·면접 안내·포지션 제안 감시","tone":"ok"},{"name":"☁️ 네이버 MYBOX 알림","when":"1회 · 12/03 10:01","state":"대기","next":"12/03","note":"12/10 휴면 전환 전 로그인 확인","tone":"warn"},{"name":"🦉 듀오링고 Super 알림","when":"1회 · 12/27 10:05","state":"대기","next":"12/27","note":"12/29 연 125,000원 자동갱신","tone":"calm"}],"jobs":{"waiting":[{"company":"(주)아난티","role":"지원 완료","date":"2026-09-26","note":"09-28 열람 · 결과 회신 없음","tone":"wait"},{"company":"㈜유에이치씨(UHC)","role":"지원 완료","date":"2026-10-11","note":"열람 알림도 없음","tone":"wait"},{"company":"라인그룹 동양건설산업","role":"지원 완료","date":"2026-11-10","note":"잡코리아 직접 지원 추정 · 캘린더 마감일","tone":"wait"}],"closed":[{"company":"(주)조선호텔앤리조트","result":"불합격","date":"2026-10-20"},{"company":"㈜더체어","result":"면접 후 회신 없음 · 포지션 제안 거절","date":"2026-11-26"}],"offers":[{"company":"(주)고성디자인엔지니어링","what":"인크루트 스마트매칭 제안","due":"2026-12-11","where":"스팸함","note":"백화점·마트 집기 및 인테리어 발주시공","state":"답변 대기"},{"company":"패스트파이브(주)","what":"인테리어 디자이너 매칭","due":"2026-12-15","where":"사람인","note":"강남구 역삼 · 열람함","state":"확인함"},{"company":"리멤버 제안","what":"미열람 제안 1건","due":"미확인","where":"리멤버","note":"10-11 도착","state":"미확인"}],"docs":{"title":"Career_Master_DB","note":"12탭 · 4+1 개편안(기본정보/프로젝트/문장뱅크/조립 시트 + 지원이력) 제안 후 사용자가 직접 세팅하기로 함","facts":["기존 이력서 6종: 글로우서울 · 미래에셋 · 엄지하우스 · 아난티 · UHC · 조선호텔","포트폴리오 PDF 1종","QUESTIONS 25건 중 7건 보류/미답변","SENTENCE_REVIEW 12건 대기","APPLICATION_MATRIX 탭에 지원 이력 정리"],"todo":"이력서 마스터시트·포트폴리오 완성 (11/29 예정이었으나 밀림)"},"tracks":[{"name":"공간기획","desc":"공간 콘셉트·기획·운영 (어반플레이 공간OS팀 유형)"},{"name":"인테리어","desc":"설계·시공관리·마감재 (3~5년차, 강남·서초·송파)"},{"name":"전시","desc":"전시부스·상설전시 3D (메쎄이상·디스트릭트 유형)"},{"name":"VMD","desc":"브랜드 매장·BX VMD (코스알엑스·셀리맥스 유형)"},{"name":"CM·PM","desc":"운용사·투자사 자산관리/개발 CM·PM — 수집 조건에 추가 요청함","new":true}],"postings":[{"company":"(주)어반플레이","role":"[공간OS팀] 공간 기획자","track":"공간기획","loc":"서대문구","due":"2026-12-01","src":"사람인","id":"55187180","note":"경력 3~8년 · 직접 스크랩","star":true},{"company":"(주)수락","role":"인테리어디자인 디자인 직무 경력","track":"인테리어","loc":"강남구 역삼","due":"2026-12-02","src":"사람인","id":"55451886","note":"연봉 5,000만"},{"company":"ofr Design Studio","role":"공간디자이너 & 시공관리자","track":"인테리어","loc":"강남구","due":"2026-12-05","src":"사람인","id":"55490668","note":"설계+시공관리 겸직"},{"company":"비알코리아(SPC)","role":"인테리어(SI) 담당 경력직","track":"인테리어","loc":"강남구","due":"2026-12-07","src":"사람인","id":"55655214","note":"대기업 계열 SI"},{"company":"프로페셔날핸즈인핸즈코리아","role":"[K뷰티 화장품] VMD","track":"VMD","loc":"강남구","due":"2026-12-08","src":"사람인","id":"55639888","note":"뷰티 인하우스"},{"company":"(주)코스알엑스","role":"VMD 디자인(경력)","track":"VMD","loc":"강남구 역삼","due":"2026-12-09","src":"사람인","id":"55669532","note":"3~5년차 · 연차 적합"},{"company":"동일인테리어","role":"2026 설계실 신입·경력","track":"인테리어","loc":"송파구","due":"2026-12-09","src":"사람인","id":"","note":"희망 권역"},{"company":"에이디자인그룹","role":"[상설전시/인테리어] 공간 디자이너","track":"전시","loc":"강서구","due":"2026-12-11","src":"사람인","id":"","note":"집에서 가까운 강서"},{"company":"(주)메이크스타","role":"VMD 공간 디자이너","track":"VMD","loc":"강남구","due":"2026-12-13","src":"사람인","id":"55530204","note":""},{"company":"엄지하우스","role":"[기술본부] 실내건축 현장 설계","track":"인테리어","loc":"서초구","due":"2026-12-13","src":"사람인","id":"","note":"현장 설계 중심"},{"company":"(주)지엔코 [Thursday Island]","role":"VMD팀 경력직","track":"VMD","loc":"송파구","due":"2026-12-13","src":"사람인","id":"55290845","note":""},{"company":"패스트파이브(주)","role":"인테리어 디자이너","track":"인테리어","loc":"강남구 역삼","due":"2026-12-15","src":"사람인","id":"55585287","note":"매칭 제안도 온 곳"},{"company":"아키트디자인","role":"인테리어 설계·디자이너","track":"인테리어","loc":"송파구","due":"2026-12-17","src":"원티드","id":"395808","note":""},{"company":"디스트릭트(d'strict)","role":"전시·공간 디자이너","track":"전시","loc":"강남구 삼성","due":"2026-12-18","src":"사람인","id":"55604971","note":"미디어아트 전시"},{"company":"(주)르파르티","role":"인테리어 스튜디오 설계자","track":"인테리어","loc":"마포구","due":"2026-12-27","src":"사람인","id":"55689362","note":""},{"company":"(주)에스에이엠지엔터테인먼트","role":"브랜드 IP 공간기획 디자이너","track":"공간기획","loc":"강남구 선릉","due":"2026-12-31","src":"사람인","id":"55547538","note":"5년 이상"},{"company":"(주)에스에이엠지엔터테인먼트","role":"[SAMG엔터] VMD디자이너 경력직","track":"VMD","loc":"강남구","due":"2026-12-31","src":"사람인","id":"55547506","note":"같은 회사 다른 직무"},{"company":"(주)셀리맥스","role":"BX VMD 디자이너","track":"VMD","loc":"강남구 선릉","due":"2027-01-10","src":"사람인","id":"55546997","note":""},{"company":"메타팩토리코퍼레이션","role":"공간디자이너","track":"공간기획","loc":"강남구 삼성","due":"2027-01-15","src":"원티드","id":"392668","note":""},{"company":"아정네트웍스(아정당)","role":"인테리어 디자이너","track":"인테리어","loc":"강남구 역삼","due":"","src":"원티드","id":"389529","note":"3~5년차 · 상시"},{"company":"글로우서울(GlowSeoul)","role":"[본사] 공간팀 인테리어 디자이너","track":"인테리어","loc":"용산구","due":"","src":"원티드","id":"400366","note":"5~8년 · 상시"},{"company":"스테이그리드","role":"공간·인테리어 디자이너","track":"인테리어","loc":"성동구","due":"","src":"원티드","id":"399375","note":"3년 이상 · 상시"},{"company":"아울디자인","role":"디자인팀(경력) 설계·디자인","track":"인테리어","loc":"마포구","due":"","src":"사람인","id":"","note":"연봉 5,000만 · 상시"},{"company":"(주)알스퀘어디자인","role":"인테리어 설계 담당자","track":"인테리어","loc":"서초구","due":"","src":"사람인","id":"55610196","note":"상시"},{"company":"포머스(POMERCE)","role":"서울 디자인팀 (공간·인테리어)","track":"인테리어","loc":"서초구","due":"","src":"사람인","id":"55344028","note":"채용 시 마감"},{"company":"(주)어뮤즈코리아","role":"공간디자이너(VMD)","track":"VMD","loc":"강남구","due":"","src":"리멤버","id":"349788","note":"채용 시 마감"},{"company":"(주)아이아이컴바인드 [ATiiSSU]","role":"공간기획&설계/감리","track":"공간기획","loc":"성수","due":"","src":"리멤버","id":"311429","note":"채용 시 마감"},{"company":"CJ올리브영","role":"공간디자인(인테리어) 담당자","track":"인테리어","loc":"용산","due":"","src":"사람인","id":"","note":"채용 시 마감"},{"company":"메쎄이상","role":"전시부스 및 전시공간 디자이너(3D)","track":"전시","loc":"마포구","due":"2026-11-30","src":"사람인","id":"55585800","note":"마감 지남"}]},"housing":{"criteria":[{"k":"지역","v":"서울 1순위 · 수도권 2순위 (김포·고양·과천·판교 등)"},{"k":"자금","v":"자기자본 1~2억 내외 + 대출 가능 범위"},{"k":"평형","v":"30평대 (전용 74~84㎡ 위주)"},{"k":"자격","v":"만 29세 청년 · 1인 단독 무주택 세대주 · 통장 10년 이상"},{"k":"제외","v":"임대 공고(행복주택·전세임대 등)는 알림 대상 아님"}],"listings":[{"name":"김포한강 호수마을 이편한세상3단지 잔여 일반매각","region":"김포","type":"잔여세대","area":"84㎡","pyeong":"30평대","price":"3.73~3.88억","priceMin":3.73,"start":"2026-12-01","end":"2026-12-24","terms":"계약금 10% + 잔금 60일 · 공급금융 무이자 7,500만 포함 시 실현금 2.61~2.74억","elig":"국내 거주 만 19세 이상 · 거주지·소득·통장 무관 · 선착순 동호지정","note":"주택개방 12/10 12:00~16:00 · 계약 12/15~24 GH 본사(수원)","url":"https://www.gh.or.kr/gh/announcement-of-salerental001.do?mode=view&articleNo=65409&articleOffset=0&articleLimit=10","fit":3},{"name":"고양 한신더휴 퍼스트원","region":"고양","type":"민영분양","area":"59·71·84㎡","pyeong":"30평대","price":"6.45~8.46억","priceMin":6.45,"start":"2026-12-01","end":"2026-12-02","terms":"1순위 12/01 · 2순위 12/02 · 계약 12/21~23","elig":"서울=기타지역(수도권) 가능 · 생애최초 1인 가구는 59.87㎡만 추첨","note":"84.96㎡ 8.46억 · 재당첨 없음 · 전매 1년","url":"","fit":2},{"name":"소사 휴먼빌","region":"부천","type":"민영분양","area":"59·84㎡","pyeong":"30평대","price":"4.94~7.88억","priceMin":4.94,"start":"2026-12-01","end":"2026-12-02","terms":"1순위 12/01 · 2순위 12/02 · 계약 12/21~23","elig":"서울=기타지역 가능 · 단독세대 60㎡ 이하만","note":"84㎡ 7.83~7.88억 · 가로주택정비 45세대","url":"","fit":1},{"name":"청량리 롯데캐슬 하이루체 (불법행위 재공급)","region":"서울","type":"무순위","area":"59.93㎡","pyeong":"20평대","price":"8.41억","priceMin":8.41,"start":"2026-12-02","end":"2026-12-02","terms":"접수 12/02 09:00~17:30 · 서류 12/09 · 계약 12/10 · 즉시 입주","elig":"서울 거주 무주택세대주 · 청약통장 불필요 · 추첨 · 재당첨 10년","note":"1세대(104동 203호)뿐","url":"","fit":1},{"name":"금정역 개성로니엘 5차 (임의공급)","region":"군포","type":"임의공급","area":"72.27·81.04㎡","pyeong":"30평대","price":"6.80~7.12억","priceMin":6.8,"start":"2026-12-02","end":"2026-12-04","terms":"접수 12/02~04 09:00~17:30 · 계약 5%+15일 내 중도 5%+잔금 90%","elig":"국내 거주 만 19세 이상 · 추첨 · 비규제 · 재당첨 없음","note":"잔여 52세대 · 2026.12 즉시 입주 · 현금 6.1~6.4억 필요","url":"","fit":1},{"name":"의정부우정 A-1블록 (잔여세대)","region":"의정부","type":"공공분양 잔여","area":"59㎡","pyeong":"20평대","price":"최고 3.9억","priceMin":3.9,"start":"2026-12-07","end":"2026-12-10","terms":"순번 추첨 · 청약통장 불필요","elig":"잔여 433세대 · 순번 추첨","note":"자금 범위에 가장 가까운 건","url":"","fit":2},{"name":"용인반도체클러스터 동일하이빌 파크밸리 2단지","region":"용인","type":"민영분양","area":"59.9·71.8·84.8㎡","pyeong":"30평대","price":"4.32~5.68억","priceMin":4.32,"start":"2026-12-07","end":"2026-12-10","terms":"특공 12/07~08 · 1순위 12/09 · 2순위 12/10","elig":"분양가상한제 · 일반공급 89세대뿐","note":"84.76A 5.68억(최고가)","url":"","fit":2},{"name":"병점복합타운 주복1블록 (공공분양)","region":"화성","type":"공공분양","area":"61~84㎡","pyeong":"30평대","price":"4.96~6.77억","priceMin":4.96,"start":"2026-12-09","end":"2026-12-10","terms":"일반(우선·추첨) 12/09~10 · 발표 12/23","elig":"화성시 거주자 우선공급","note":"726세대 · 서울 거주자는 우선공급 대상 아님","url":"","fit":1},{"name":"송도 대광로제비앙 모아엘가","region":"인천","type":"민영분양","area":"84㎡","pyeong":"30평대","price":"8.82~8.88억","priceMin":8.82,"start":"2026-12-07","end":"2026-12-09","terms":"특공 12/07 · 1순위 12/08 · 2순위 12/09","elig":"인천 · 592세대","note":"84㎡ 단일 5타입","url":"","fit":0},{"name":"청라 아크원 푸르지오 (오피스텔)","region":"인천","type":"오피스텔","area":"105~136㎡","pyeong":"대형","price":"9.89~14.05억","priceMin":9.89,"start":"2026-12-07","end":"2026-12-07","terms":"접수 12/07 · 발표 12/11","elig":"오피스텔 987세대","note":"주택 청약이 아닌 오피스텔","url":"","fit":0},{"name":"향남역 그로브 스위첸 (무순위)","region":"화성","type":"무순위","area":"71.81㎡","pyeong":"20평대","price":"4.49억","priceMin":4.49,"start":"2026-12-01","end":"2026-12-01","terms":"계약 5% · 중도 60% · 잔금 35% · 발표 12/04","elig":"전국 무주택세대구성원 · 비규제","note":"2세대 · 발표일 같아 1인 1건만","url":"","fit":1},{"name":"이천 서희스타힐스 SKY (무순위)","region":"이천","type":"무순위","area":"84A·84C","pyeong":"30평대","price":"6.29~6.55억","priceMin":6.29,"start":"2026-12-01","end":"2026-12-01","terms":"발표 12/04 · 서류·계약 12/08(이천)","elig":"수도권 무주택세대구성원 · 비규제 · 전매 6개월","note":"조합원 취소분 3세대","url":"","fit":1},{"name":"더샵 퍼스트월드 (오피스텔)","region":"서울","type":"오피스텔","area":"84㎡","pyeong":"30평대","price":"9.80~11.11억","priceMin":9.8,"start":"2026-12-01","end":"2026-12-01","terms":"청약금 300만 · 발표 12/04 · 서류·계약 12/05 하루","elig":"서울시 거주자 우선 · 1인 1개권","note":"중랑구 상봉동 308실","url":"","fit":0},{"name":"더샵 분당하이스트(2차)","region":"성남","type":"무순위","area":"74·84㎡","pyeong":"30평대","price":"2.30~2.98억","priceMin":2.3,"start":"2026-11-30","end":"2026-11-30","terms":"접수 11/30 하루 · 발표 12/03 · 서류·계약 12/05","elig":"수도권 거주 무주택세대구성원 · 추첨","note":"판교 인근 30평대 2.3억 — 접수 마감됨, 다음 물량 참고","url":"","fit":2},{"name":"왕숙 한신더휴 센텀 (A-17BL)","region":"남양주","type":"공공분양","area":"59A·59B·59C","pyeong":"20평대","price":"5.99~6.08억","priceMin":5.99,"start":"2026-12-01","end":"2026-12-02","terms":"특공 11/30 · 1순위 12/01 · 2순위 12/02 · 발표 12/08 · 계약 2027-02-15~17","elig":"서울=기타지역(수도권 50% 배정) 가능 · 1인 가구 생애최초 특공 불가","note":"379세대 · 청년 특공 0세대라 실질 통로는 1순위 가점","url":"","fit":1}],"monthGlance":[{"date":"2026-12-01","label":"김포 호수마을 공고 · 향남·이천·더샵 접수 마감"},{"date":"2026-12-02","label":"청량리 하이루체 · 금정역 개성로니엘 접수"},{"date":"2026-12-07","label":"의정부우정 · 송도 특공 접수 시작"},{"date":"2026-12-09","label":"용인 동일하이빌 1순위 · 병점 공공분양 접수"},{"date":"2026-12-10","label":"김포 현장 주택개방 12:00~16:00"},{"date":"2026-12-15","label":"김포 선착순 동호지정 계약 시작(~12/24)"}]},"english":{"level":{"exam":"OPIc IH","pace":"중급 IM2~IM3 · 여유 있는 속도","routine":"매일 21:20","next":"10회차 · 12/01(화) 21:20","focus":"일상 회화 80% + 미국 구어체 1~2개","after":"통화 종료 후 복습 메시지(잘한 점 + 교정 2~3개 + 숙어 3~5개) 발송"},"sessions":[{"n":1,"date":"2026-11-20","day":"금","status":"완료","dur":"1분 51초","topic":"첫 레벨 테스트 — 아침 컨디션 & 좋아하는 색·스타일","good":["I work hard. Very, very hard.","I don't understand your question."],"fixes":[],"idioms":[],"practice":["I'm tired.","This week is busy.","I like green.","I like modern style."],"note":"스스로 문장으로 답하는 습관을 잡는 단계."},{"n":2,"date":"2026-11-23","day":"월","status":"부재중","dur":"—","topic":"07:30 발신 · 음성사서함","good":[],"fixes":[],"idioms":[],"note":"수요일 08:00으로 시간 변경 시도."},{"n":3,"date":"2026-11-25","day":"수","status":"부재중","dur":"—","topic":"08:00 발신 · 미연결","good":[],"fixes":[],"idioms":[],"note":"이날 저녁 21:20 루틴으로 최종 변경."},{"n":4,"date":"2026-11-25","day":"수","status":"완료","dur":"2분 25초","topic":"수요일 저녁 휴식 · 넷플릭스 예능(두뇌 서바이벌)","good":["I don't think about work.","It's so fun.","survival program"],"fixes":[{"from":"Recommend to you.","to":"I totally recommend it. / You should definitely check it out."},{"from":"퇴근하고 I don't think about work.","to":"Once I clock out, I totally switch off. / I leave work at work."},{"from":"Lying down?","to":"Just lounging around. / Chilling on the couch."}],"idioms":[{"expr":"wind down","meaning":"긴장을 풀고 쉬다"},{"expr":"binge-watch","meaning":"드라마·예능을 몰아보다"},{"expr":"leave work at work","meaning":"퇴근 후엔 일 생각을 딱 끊다"},{"expr":"clock out","meaning":"퇴근하다, 일을 끝내다"},{"expr":"chill / lounge around","meaning":"빈둥거리며 편히 쉬다"}],"note":"속도가 빠르고 음질이 고르지 않아 알아듣기 어렵다는 반응 → 다음 회차부터 천천히, 낯선 표현은 바로 쉬운 말로."},{"n":5,"date":"2026-11-26","day":"목","status":"완료","dur":"3분 43초","topic":"퇴근길 여의도 · 동료 집들이·결혼 선물(원앙 캔들)","good":["I visited… I bought a candle for my coworker.","She will marry next year, so I want to give her.","My coworker will love it, I guess."],"fixes":[{"from":"I visited to Pongpidu, Yeouido.","to":"I stopped by 63 Building in Yeouido."},{"from":"She will marry next year.","to":"She's getting married next year."},{"from":"So, so cute shape.","to":"It's shaped so cute. / It's in the shape of cute mandarin ducks."}],"idioms":[{"expr":"pick up","meaning":"들러서 사 오다 (take up은 취미·시간을 시작하다)"},{"expr":"stop by","meaning":"잠깐 들르다"},{"expr":"housewarming (party)","meaning":"집들이"},{"expr":"get married","meaning":"결혼하다"},{"expr":"come in pairs","meaning":"짝을 이루어 나오다, 한 쌍이다"}],"note":"말 속도를 늦추니 흐름이 훨씬 자연스러웠음. mandarin duck → rendering duck, pick up → take up 혼동."},{"n":6,"date":"2026-11-27","day":"금","status":"완료","dur":"2분 57초","topic":"금요일 업무 마무리 · 토요일 집들이 · 집 앞 애견동반 카페","good":["I picked up a mandarin duck candle set.","That cafe has very delicious coffee and… pet-friendly."],"fixes":[{"from":"Today I work.","to":"I worked today. / I wrapped up work."},{"from":"I will go to my coworker's house for a party.","to":"I'm going to my coworker's housewarming party."},{"from":"In front of my house.","to":"Right in front of my place."},{"from":"Space.","to":"It's really spacious."}],"idioms":[{"expr":"wrap up","meaning":"일·하루를 마무리하다"},{"expr":"take it easy","meaning":"편히 쉬다"},{"expr":"right in front of my place","meaning":"우리 집 바로 앞에"},{"expr":"pet-friendly","meaning":"반려동물 동반 가능한"},{"expr":"spacious","meaning":"공간이 널찍한"}],"note":"전날 배운 표현을 통화에서 바로 응용함."},{"n":7,"date":"2026-11-28","day":"토","status":"부재중","dur":"—","topic":"60초 내 미응답","good":[],"fixes":[],"idioms":[],"note":"다음 날 21:20으로."},{"n":8,"date":"2026-11-29","day":"일","status":"완료","dur":"3분 31초","topic":"일요일 늦잠 · 집청소 3시간 · 집들이 음식과 선물 배송 지연","good":["I eat— I ate, uh, steak and lasagna.","I'm going to give her my present tomorrow."],"fixes":[{"from":"She is very, very good cooker.","to":"She's a really good cook. (cooker는 조리기구)"},{"from":"Sleeping at 2:00 PM.","to":"I slept in until 2:00 PM."},{"from":"I'm doing only clean my house during 3 hours.","to":"I spent three hours cleaning up my place."},{"from":"I was already start going to her home at 11:00 AM.","to":"I had already left for her place at 11:00 AM."}],"idioms":[{"expr":"sleep in","meaning":"늦잠 자다"},{"expr":"clean up","meaning":"말끔히 치우다"},{"expr":"a great cook","meaning":"요리를 잘하는 사람 (cooker는 조리기구)"},{"expr":"leave for (a place)","meaning":"~를 향해 출발하다"},{"expr":"catch up (with someone)","meaning":"밀린 이야기를 나누다, 안부를 묻다"}],"note":"I eat → I ate 스스로 교정, 긴 상황 설명을 끝까지 이어감."},{"n":9,"date":"2026-11-30","day":"월","status":"연기","dur":"53초","topic":"월요일 밤 피로로 12/01 21:20으로 연기","good":[],"fixes":[],"idioms":[],"practice":["I'm exhausted.","Can we do this tomorrow?"],"note":"오늘 지쳐서 내일로 미룰 때 쓰는 표현."}]},"creator":{"platforms":[{"name":"무신사","account":"비공개","status":"연결됨","tone":"ok","method":"웹·앱 로그인","limit":"체험단 신청·스냅 업로드 모두 앱 전용"},{"name":"지그재그","account":"푸유니","status":"연결됨","tone":"ok","method":"카카오 로그인","limit":"체험단·에픽(é pick) 앱 전용"},{"name":"오늘의집","account":"거나룸","status":"연결됨","tone":"ok","method":"네이버 간편로그인","limit":"체험단은 초대 링크 전용"},{"name":"29CM","account":"무신사 통합계정","status":"연결됨","tone":"ok","method":"무신사 통합 로그인","limit":"29체험단 앱 전용"},{"name":"네이버 블로그","account":"비공개","status":"계정만 있음","tone":"warn","method":"네이버 로그인","limit":"글쓰기 자동화 미확인 — 사진·본문·제목 완성본 전달 후 직접 업로드"},{"name":"인스타그램","account":"비공개","status":"미연결","tone":"bad","method":"—","limit":"SNS 미션(팔로우·공유) 수행 불가"},{"name":"레뷰","account":"—","status":"미확인","tone":"unknown","method":"—","limit":"가입·연결 확인 필요"},{"name":"디너의여왕","account":"—","status":"미확인","tone":"unknown","method":"—","limit":"가입·연결 확인 필요"},{"name":"강남맛집","account":"—","status":"미확인","tone":"unknown","method":"—","limit":"가입·연결 확인 필요"}],"trial":{"rule":"하루 5개씩 신청 여부 확인","blocked":true,"blockedNote":"관심분야가 아직 정해지지 않아 큐가 멈춰 있어요. 분야만 정하면 매일 5개씩 후보를 올려 승인만 받는 방식으로 돌릴 수 있어요.","categories":["패션·의류","뷰티","리빙·인테리어","맛집·카페","여행·숙소","디지털·가전","반려동물","도서·문화"],"history":[{"date":"11/19","label":"무신사 체험단 54건 일괄 신청 (기초화장품 25 · 티셔츠 18 · 선택 11)"},{"date":"11/24~27","label":"선택 품목 당첨 발표 기간 (5만원 초과 당첨 시 22% 제세공과금)"},{"date":"9/9","label":"오늘의집 주문 5건 리뷰 대기 — 건당 600P, 최대 3,000P"}]},"snap":{"slots":"월·수·금 21:30 (무신사 스냅 + 지그재그 에픽 동시)","done":3,"total":13,"next":"4번 · 그레이 헤어리 니트 + 중청 디스트로이드 데님 (수 12/02 21:35)","queue":[{"n":1,"coord":"블루그레이 숏패딩 · 연청 와이드 데님 · 브라운 어그 · 스트링백","status":"발송","when":"11/25 21:35","copy":"따뜻하고 편한데 힙하기까지 한 겨울 데일리룩"},{"n":2,"coord":"블랙 글로시 롱패딩 · 화이트 와이드 스웻팬츠 · 보라 머플러","status":"발송","when":"11/27 21:32","copy":"눈 오는 날엔 글로시 롱패딩에 머플러 포인트가 최고"},{"n":3,"coord":"카키 퀼팅 패딩 · 브라운 후드 셋업 · 블랙 캡","status":"발송","when":"11/30 21:34","copy":"후드 셋업에 퀼팅 패딩 걸치니까 편하면서도 딱 꾸안꾸"},{"n":4,"coord":"그레이 헤어리 니트 · 중청 디스트로이드 와이드 데님 · 카멜 어그","status":"다음","when":""},{"n":5,"coord":"버건디·머스타드 스트라이프 헨리넥 · 다크브라운 플리츠 미디스커트","status":"대기","when":""},{"n":6,"coord":"브라운 스웨이드 하프 코트 · 올리브 와이드 팬츠 · 버건디 크로스백","status":"대기","when":""},{"n":7,"coord":"블랙 크롭 레더 자켓 · 화이트 롱 플레어 스커트 · 도트 미니백","status":"대기","when":""},{"n":8,"coord":"핑크 부클 가디건 · 화이트 튜브탑 · 화이트 와이드 팬츠","status":"대기","when":""},{"n":9,"coord":"레드 브이넥 니트 · 화이트 와이드 팬츠 · 블랙 샌들","status":"대기","when":""},{"n":10,"coord":"네이비 크롭 셔츠 · 틸 코듀로이 팬츠 · 청키 부츠","status":"대기","when":""},{"n":11,"coord":"민트 7부 티 · 블랙 나시 레이어드 · 도트 스커트","status":"대기","when":""},{"n":12,"coord":"블랙 웨스턴 스티치 베스트 · 중청 와이드 데님 · 블랙 샌들","status":"대기","when":""},{"n":13,"coord":"라이트그레이 후드집업 · 라임 나일론 반바지 · 트레일 운동화","status":"대기","when":""}]},"blog":{"when":"매주 일요일","volume":"1편당 30~60장","next":"12/06(일)","steps":[{"n":1,"title":"사진 요청","desc":"업로드할 사진 30~60장을 받아 순서와 컷을 정리"},{"n":2,"title":"사진별 본문 작성","desc":"사진 한 장마다 하단에 들어갈 문장 작성"},{"n":3,"title":"글 제목 요청","desc":"본문 흐름에 맞는 제목 후보 제안"},{"n":4,"title":"업로드","desc":"완성본 전달 → 블로그에 붙여넣기"}]}},"todos":[{"id":"t1","title":"어반플레이 공간 기획자 지원 여부 결정","due":"2026-12-01","cat":"지원","note":"오늘 마감 · 정하면 서류 초안까지 바로","tone":"hot"},{"id":"t2","title":"네이버 MYBOX 로그인","due":"2026-12-03","cat":"계정","note":"12/10 휴면 전환 · 파일 영구 삭제 전","tone":"warn"},{"id":"t5","title":"KOCEA 입회비·연회비 납부","due":"","cat":"계정","note":"메일 미열람 · 결제는 본인 인증 필요","tone":"calm"},{"id":"t6","title":"듀오링고 Super 유지/해지 결정","due":"2026-12-27","cat":"구독","note":"12/29부터 연 125,000원 자동갱신","tone":"calm"},{"id":"t9","title":"이력서 마스터시트·포트폴리오 마무리","due":"","cat":"지원","note":"11/29 예정이었으나 밀림 · 집청소와 함께 진행 중","tone":"calm"},{"id":"t10","title":"고성디자인엔지니어링 제안 답변","due":"2026-12-11","cat":"지원","note":"인크루트 스마트매칭 · 스팸함에 있음","tone":"calm"},{"id":"t11","title":"무신사 0원 주문 확인 (알파테크 자켓)","due":"","cat":"쇼핑","note":"11/27 주문 비공개 · 배송 후 후기 대상인지","tone":"calm"},{"id":"t12","title":"오늘의집 9월 주문 5건 리뷰","due":"","cat":"콘텐츠","note":"사진 + 80자 이상 · 최대 3,000P","tone":"calm"},{"id":"t13","title":"12/10 수영·쿠쉐만 저녁모임 겹침 정리","due":"2026-12-10","cat":"일정","note":"같은 날 20:00 수영과 종일 저녁모임","tone":"calm"}],"calendar":{"month":"2026-12","events":[{"date":"2026-12-01","label":"수영 첫 수업 20:00","kind":"routine"},{"date":"2026-12-01","label":"영어 전화 10회차 21:20","kind":"routine"},{"date":"2026-12-01","label":"어반플레이 지원 마감","kind":"work"},{"date":"2026-12-01","label":"청약 접수 마감 — 향남·이천·더샵","kind":"house"},{"date":"2026-12-02","label":"청량리·금정역 청약 접수","kind":"house"},{"date":"2026-12-02","label":"룩북 4번째 업로드 21:30","kind":"routine"},{"date":"2026-12-03","label":"MYBOX 알림 · 휴면 D-7","kind":"admin"},{"date":"2026-12-03","label":"수영 20:00","kind":"routine"},{"date":"2026-12-05","label":"개인 일정 (오전)","kind":"admin"},{"date":"2026-12-06","label":"네이버블로그 업로드","kind":"routine"},{"date":"2026-12-07","label":"채용공고 추천 12:30","kind":"work"},{"date":"2026-12-07","label":"의정부우정·송도 특공 접수","kind":"house"},{"date":"2026-12-08","label":"수영 · 송도 1순위","kind":"routine"},{"date":"2026-12-09","label":"용인 1순위 · 병점 접수","kind":"house"},{"date":"2026-12-10","label":"수영 + 쿠쉐만 저녁모임","kind":"routine"},{"date":"2026-12-10","label":"MYBOX 휴면 전환 · 김포 주택개방","kind":"admin"},{"date":"2026-12-15","label":"김포 선착순 계약 시작 (~12/24)","kind":"house"},{"date":"2026-12-27","label":"듀오링고 해지 알림","kind":"admin"},{"date":"2026-12-29","label":"듀오링고 자동갱신 (연 125,000원)","kind":"admin"}]},"commands":{"overview":["오늘 챙길 것만 세 줄로 다시 정리해줘","이번 주 마감인 채용공고만 뽑아줘","청약 접수해야 할 것 오늘 기준으로 정리해줘"],"jobs":["어반플레이 공고 요약해서 지원할지 판단하게 해줘","코스알엑스 VMD 지원 서류 초안 잡아줘","Career_Master_DB에서 이 공고에 맞는 문장만 뽑아줘","운용사·투자사 CM·PM 공고도 수집 조건에 넣어줘"],"housing":["김포 호수마을 실현금이랑 계약 조건 다시 계산해줘","30평대 5억 이하 수도권 공고만 다시 찾아줘","청량리 하이루체 12/2 접수 자격 확인해줘"],"english":["10회차 영어 전화 복습 카드 5개 만들어줘","지난 회차 숙어로 짧은 대화 예문 만들어줘","오늘 통화 주제 하나 정해줘"],"creator":["체험단 관심분야 정했으니 하루 5개씩 신청 도와줘","레뷰·디너의여왕·강남맛집 연결 가능한지 확인해줘","이번 주 일요일 블로그 사진 올릴 준비해줘","룩북 4번 사진 문구랑 해시태그 만들어줘"],"todo":["이번 주 일정 한 번에 정리해줘","미루고 있는 것 중에 오늘 할 수 있는 거 골라줘"]},"office":{"title":"뿡빵이 비서실","note":"자작나무 합판 · 테라조 바닥 · 코랄 레드 파이프 · 두 사람이 나란히 쓰는 오크 책상","pins":[{"key":"bbung","label":"뿡빵이","x":46.2,"y":52.4,"side":"right"},{"key":"chatgpt","label":"ChatGPT","x":66.3,"y":56.2,"side":"right"},{"key":"briefing","label":"브리핑","x":53.6,"y":59.4,"side":"left"},{"key":"docs","label":"서류·노트","x":64.5,"y":63.2,"side":"right"},{"key":"board","label":"핀보드","x":51.0,"y":50.6,"side":"top"},{"key":"routine","label":"알림","x":42.0,"y":43.8,"side":"top"}]}}</script>
+<script type="application/json" id="geona-data">{"asOf":"2026-12-01","asOfLabel":"2026-12-01 (화) 14:25","owner":"거나","version":2,"today":{"date":"2026-12-01","headline":{"k":"오늘 세 가지","v":"저녁은 수영 첫 수업·영어 전화, 낮에는 어반플레이 지원 여부와 청약 1건(17:30 마감)만 정하면 돼요."},"strip":[{"k":"17:30","label":"청약 접수 마감","note":"향남·이천·더샵 중 1건","tone":"hot"},{"k":"20:00","label":"수영 첫 수업","note":"상급1 · 임병일","tone":"today"},{"k":"21:20","label":"영어 전화 10회차","note":"어제 연기분","tone":"today"}],"boxes":[{"id":"schedule","eyebrow":"구글 캘린더","title":"오늘 일정","hint":"hayoun9770 캘린더 · 오늘 1건","tone":"today","items":[{"lead":"20:00","leadTone":"today","title":"수영","sub":"강서구민올림픽체육센터 · 저녁수영_B20(상급1) 임병일","meta":"12월 첫 수업 · 20:50 종료","tag":"캘린더","tagTone":"ok","link":{"label":"일정 열기","url":"https://www.google.com/calendar/event?eid=YjBhbm80MHR2ODA3YXVtdTRvcTE2NGE2cDBfMjAyNjEyMDFUMTEwMDAwWiBoYXlvdW45NzcwQG0"}},{"lead":"21:20","leadTone":"today","title":"영어 전화 10회차","sub":"어제 피로로 연기한 회차 · 중급 속도","meta":"예약된 전화라 캘린더에는 없어요","tag":"전화","tagTone":"accent"}],"links":[{"label":"구글 캘린더 열기","url":"https://calendar.google.com"},{"label":"새 일정 추가","url":"https://calendar.google.com/calendar/r/eventedit"}],"prompts":["오늘 일정에 새로 잡을 게 있어 — 남는 시간대 알려줘","수영 첫 수업 준비물이랑 집에서 출발할 시간 계산해줘","오늘 일정 보면서 저녁 21:20 전에 끝낼 수 있는 일만 골라줘"]},{"id":"week","eyebrow":"구글 캘린더","title":"이번 주 스케줄","hint":"12/02~12/08 · 캘린더 4건","tone":"calm","items":[{"lead":"12/03","leadTone":"calm","title":"수영","sub":"목 20:00~20:50 · 강서구민올림픽체육센터","meta":"저녁수영_B20(상급1) · 매주 화·목","tag":"캘린더","tagTone":"ok"},{"lead":"12/06","leadTone":"calm","title":"한별 주연","sub":"일~월 종일 · 캘린더 종일 일정","meta":"12/07(월)까지 이어져요","tag":"종일","tagTone":"calm"},{"lead":"12/08","leadTone":"calm","title":"수영","sub":"화 20:00~20:50 · 강서구민올림픽체육센터","meta":"다음 주 첫 수업","tag":"캘린더","tagTone":"ok"}],"note":"12/02(수)·12/04(금)은 캘린더에 잡힌 일정이 없어요. 저녁 20:00 수영은 화·목 반복 일정이에요.","links":[{"label":"구글 캘린더 열기","url":"https://calendar.google.com"},{"label":"새 일정 추가","url":"https://calendar.google.com/calendar/r/eventedit"}],"prompts":["이번 주 스케줄 보고 비어 있는 저녁 시간 알려줘","이번 주 캘린더에 추가할 일정 있으면 말해줘 — 내가 확인하고 넣을게","12/03 수영 시간에 다른 약속이 겹치는지 확인해줘"]},{"id":"tasks","eyebrow":"구글 Tasks","title":"할 일","hint":"Tasks에서 읽었어요 · 0건","tone":"calm","items":[],"empty":"구글 Tasks에는 지금 등록된 할 일이 없어요. 오늘 할 일을 정해 주면 제가 Tasks에 넣고 여기서 같이 볼게요.","links":[{"label":"구글 Tasks 열기","url":"https://tasks.google.com/"},{"label":"일정 추가","url":"https://calendar.google.com/calendar/r/eventedit"}],"prompts":["오늘 꼭 해야 하는 일 3개만 정해서 구글 Tasks에 넣어줘","이력서 마스터시트 마무리를 할 일로 쪼개서 Tasks에 등록해줘","내가 Tasks에 넣어 둔 것 중 오늘 할 수 있는 거 골라줘"]},{"id":"jobs","eyebrow":"채용","title":"오늘 마감·지원할 채용","hint":"오늘 마감 1건","tone":"hot","items":[{"lead":"오늘","leadTone":"hot","title":"어반플레이 [공간OS팀] 공간 기획자","sub":"서대문구 · 경력 3~8년 · 사람인 55187180","meta":"직접 스크랩한 공고 · 지원 여부만 정하면 서류 초안은 바로","tag":"지원 여부 결정","tagTone":"hot","link":{"label":"공고 열기","url":"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55187180"}}],"prompts":["어반플레이 [공간OS팀] 공간 기획자 공고 상세 조건이랑 지원 포인트 정리해줘","어반플레이 지원하기로 할게 — 오늘 안에 낼 서류 초안 잡아줘","어반플레이 말고 이번 주 안에 마감인 공고 중 지원할 만한 것 3개만 골라줘"]},{"id":"housing","eyebrow":"청약","title":"오늘 접수·마감 청약","hint":"17:30 마감 · 1인 1건","tone":"hot","items":[{"lead":"17:30","leadTone":"hot","title":"향남역 그로브 스위첸 (무순위)","sub":"화성 · 71.81㎡ · 4.49억","meta":"2세대 · 전국 무주택 · 발표 12/04 · 계약 5%+중도 60%+잔금 35%","tag":"오늘 마감","tagTone":"hot"},{"lead":"17:30","leadTone":"hot","title":"이천 서희스타힐스 SKY (무순위)","sub":"이천 · 84A·84C · 6.29~6.55억","meta":"조합원 취소분 3세대 · 수도권 무주택 · 발표 12/04 · 서류·계약 12/08(이천)","tag":"오늘 마감","tagTone":"hot"},{"lead":"17:30","leadTone":"hot","title":"더샵 퍼스트월드 (오피스텔)","sub":"중랑구 상봉동 · 84㎡ · 9.80~11.11억","meta":"308실 · 서울시 거주자 우선 · 청약금 300만 · 발표 12/04 · 서류·계약 12/05 하루","tag":"오늘 마감","tagTone":"hot"}],"note":"세 건 발표일이 모두 12/04라 1인 1건만 신청할 수 있어요. 인천(송도·청라)은 조건에서 빼 달라고 해서 목록에서도 제외했어요.","prompts":["향남역 그로브·이천 서희·더샵 퍼스트월드 중에 오늘 접수할 1건 골라줘","세 건 자격이랑 필요 현금 다시 계산해서 한 표로 비교해줘","더샵 퍼스트월드는 오피스텔이라 청약통장 안 쓰는지 확인해줘"]},{"id":"trial","eyebrow":"체험단","title":"오늘 확인할 체험단","hint":"하루 5개 · 서울·세종","tone":"calm","source":"trial","items":[],"empty":"오늘 추천 5건을 지금 찾고 있어요. 올라오면 이 박스에서 바로 신청할 수 있게 할게요.","prompts":["오늘 추천 체험단 중 1번, 2번 신청해줘","체험단 관심분야는 리빙·맛집·카페로 정할게 — 내일부터 5개씩 올려줘","오늘 추천 체험단 다시 찾아서 5개 채워줘"]},{"id":"waiting","eyebrow":"대기","title":"답변·결정 대기","hint":"3건","tone":"warn","items":[{"lead":"12/11","leadTone":"calm","title":"고성디자인엔지니어링 제안 답변","sub":"인크루트 스마트매칭 · 백화점·마트 집기 및 인테리어 발주시공","meta":"스팸함에 있음 · 답변 대기","tag":"제안","tagTone":"accent"},{"lead":"미열람","leadTone":"calm","title":"리멤버 제안 1건","sub":"10/11 도착 · 아직 안 열어 봄","meta":"어떤 자리인지 확인 필요","tag":"리멤버","tagTone":"warn"},{"lead":"밀림","leadTone":"calm","title":"이력서 마스터시트·포트폴리오 마무리","sub":"11/29 예정이었는데 밀렸어요","meta":"QUESTIONS 25건 중 7건 보류 · SENTENCE_REVIEW 12건 대기","tag":"서류","tagTone":"calm"}],"prompts":["고성디자인엔지니어링 제안 답변 초안 써줘","리멤버 미열람 제안 열어서 어떤 자리인지 요약해줘","이력서 마스터시트 마무리를 오늘 30분짜리 3단계로 쪼개줘"]}]},"jobs":{"waiting":[{"company":"(주)아난티","role":"지원 완료","date":"2026-09-26","note":"09-28 열람 · 결과 회신 없음","tone":"wait"},{"company":"㈜유에이치씨(UHC)","role":"지원 완료","date":"2026-10-11","note":"열람 알림도 없음","tone":"wait"},{"company":"라인그룹 동양건설산업","role":"지원 완료","date":"2026-11-10","note":"잡코리아 직접 지원 추정 · 캘린더 마감일","tone":"wait"}],"closed":[{"company":"(주)조선호텔앤리조트","result":"불합격","date":"2026-10-20"},{"company":"㈜더체어","result":"면접 후 회신 없음 · 포지션 제안 거절","date":"2026-11-26"}],"offers":[{"company":"(주)고성디자인엔지니어링","what":"인크루트 스마트매칭 제안","due":"2026-12-11","where":"스팸함","note":"백화점·마트 집기 및 인테리어 발주시공","state":"답변 대기"},{"company":"패스트파이브(주)","what":"인테리어 디자이너 매칭","due":"2026-12-15","where":"사람인","note":"강남구 역삼 · 열람함","state":"확인함"},{"company":"리멤버 제안","what":"미열람 제안 1건","due":"미확인","where":"리멤버","note":"10-11 도착","state":"미확인"}],"docs":{"title":"Career_Master_DB","note":"드라이브 버튼은 지금 내 드라이브로 열려요 · 실제 파일 링크로 바꿔 두면 바로 열려요","facts":["기존 이력서 6종: 글로우서울 · 미래에셋 · 엄지하우스 · 아난티 · UHC · 조선호텔","포트폴리오 PDF 1종","QUESTIONS 25건 중 7건 보류/미답변","SENTENCE_REVIEW 12건 대기","APPLICATION_MATRIX 탭에 지원 이력 정리"],"todo":"이력서 마스터시트·포트폴리오 완성 (11/29 예정이었으나 밀림)","links":[{"label":"이력서 (Google Drive)","url":"https://drive.google.com/drive/my-drive"},{"label":"포트폴리오 (Google Drive)","url":"https://drive.google.com/drive/my-drive"}]},"tracks":[{"name":"공간기획","desc":"공간 콘셉트·기획·운영 (어반플레이 공간OS팀 유형)"},{"name":"인테리어","desc":"설계·시공관리·마감재 (3~5년차, 강남·서초·송파)"},{"name":"전시","desc":"전시부스·상설전시 3D (메쎄이상·디스트릭트 유형)"},{"name":"VMD","desc":"브랜드 매장·BX VMD (코스알엑스·셀리맥스 유형)"},{"name":"CM·PM","desc":"운용사·투자사 자산관리/개발 CM·PM — 수집 조건에 추가 요청함","new":true}],"postings":[{"company":"(주)어반플레이","role":"[공간OS팀] 공간 기획자","track":"공간기획","loc":"서대문구","due":"2026-12-01","src":"사람인","id":"55187180","note":"경력 3~8년 · 직접 스크랩","star":true},{"company":"(주)수락","role":"인테리어디자인 디자인 직무 경력","track":"인테리어","loc":"강남구 역삼","due":"2026-12-02","src":"사람인","id":"55451886","note":"연봉 5,000만"},{"company":"ofr Design Studio","role":"공간디자이너 & 시공관리자","track":"인테리어","loc":"강남구","due":"2026-12-05","src":"사람인","id":"55490668","note":"설계+시공관리 겸직"},{"company":"비알코리아(SPC)","role":"인테리어(SI) 담당 경력직","track":"인테리어","loc":"강남구","due":"2026-12-07","src":"사람인","id":"55655214","note":"대기업 계열 SI"},{"company":"프로페셔날핸즈인핸즈코리아","role":"[K뷰티 화장품] VMD","track":"VMD","loc":"강남구","due":"2026-12-08","src":"사람인","id":"55639888","note":"뷰티 인하우스"},{"company":"(주)코스알엑스","role":"VMD 디자인(경력)","track":"VMD","loc":"강남구 역삼","due":"2026-12-09","src":"사람인","id":"55669532","note":"3~5년차 · 연차 적합"},{"company":"동일인테리어","role":"2026 설계실 신입·경력","track":"인테리어","loc":"송파구","due":"2026-12-09","src":"사람인","id":"","note":"희망 권역"},{"company":"에이디자인그룹","role":"[상설전시/인테리어] 공간 디자이너","track":"전시","loc":"강서구","due":"2026-12-11","src":"사람인","id":"","note":"집에서 가까운 강서"},{"company":"(주)메이크스타","role":"VMD 공간 디자이너","track":"VMD","loc":"강남구","due":"2026-12-13","src":"사람인","id":"55530204","note":""},{"company":"엄지하우스","role":"[기술본부] 실내건축 현장 설계","track":"인테리어","loc":"서초구","due":"2026-12-13","src":"사람인","id":"","note":"현장 설계 중심"},{"company":"(주)지엔코 [Thursday Island]","role":"VMD팀 경력직","track":"VMD","loc":"송파구","due":"2026-12-13","src":"사람인","id":"55290845","note":""},{"company":"패스트파이브(주)","role":"인테리어 디자이너","track":"인테리어","loc":"강남구 역삼","due":"2026-12-15","src":"사람인","id":"55585287","note":"매칭 제안도 온 곳"},{"company":"아키트디자인","role":"인테리어 설계·디자이너","track":"인테리어","loc":"송파구","due":"2026-12-17","src":"원티드","id":"395808","note":""},{"company":"디스트릭트(d'strict)","role":"전시·공간 디자이너","track":"전시","loc":"강남구 삼성","due":"2026-12-18","src":"사람인","id":"55604971","note":"미디어아트 전시"},{"company":"(주)르파르티","role":"인테리어 스튜디오 설계자","track":"인테리어","loc":"마포구","due":"2026-12-27","src":"사람인","id":"55689362","note":""},{"company":"(주)에스에이엠지엔터테인먼트","role":"브랜드 IP 공간기획 디자이너","track":"공간기획","loc":"강남구 선릉","due":"2026-12-31","src":"사람인","id":"55547538","note":"5년 이상"},{"company":"(주)에스에이엠지엔터테인먼트","role":"[SAMG엔터] VMD디자이너 경력직","track":"VMD","loc":"강남구","due":"2026-12-31","src":"사람인","id":"55547506","note":"같은 회사 다른 직무"},{"company":"(주)셀리맥스","role":"BX VMD 디자이너","track":"VMD","loc":"강남구 선릉","due":"2027-01-10","src":"사람인","id":"55546997","note":""},{"company":"메타팩토리코퍼레이션","role":"공간디자이너","track":"공간기획","loc":"강남구 삼성","due":"2027-01-15","src":"원티드","id":"392668","note":""},{"company":"아정네트웍스(아정당)","role":"인테리어 디자이너","track":"인테리어","loc":"강남구 역삼","due":"","src":"원티드","id":"389529","note":"3~5년차 · 상시"},{"company":"글로우서울(GlowSeoul)","role":"[본사] 공간팀 인테리어 디자이너","track":"인테리어","loc":"용산구","due":"","src":"원티드","id":"400366","note":"5~8년 · 상시"},{"company":"스테이그리드","role":"공간·인테리어 디자이너","track":"인테리어","loc":"성동구","due":"","src":"원티드","id":"399375","note":"3년 이상 · 상시"},{"company":"아울디자인","role":"디자인팀(경력) 설계·디자인","track":"인테리어","loc":"마포구","due":"","src":"사람인","id":"","note":"연봉 5,000만 · 상시"},{"company":"(주)알스퀘어디자인","role":"인테리어 설계 담당자","track":"인테리어","loc":"서초구","due":"","src":"사람인","id":"55610196","note":"상시"},{"company":"포머스(POMERCE)","role":"서울 디자인팀 (공간·인테리어)","track":"인테리어","loc":"서초구","due":"","src":"사람인","id":"55344028","note":"채용 시 마감"},{"company":"(주)어뮤즈코리아","role":"공간디자이너(VMD)","track":"VMD","loc":"강남구","due":"","src":"리멤버","id":"349788","note":"채용 시 마감"},{"company":"(주)아이아이컴바인드 [ATiiSSU]","role":"공간기획&설계/감리","track":"공간기획","loc":"성수","due":"","src":"리멤버","id":"311429","note":"채용 시 마감"},{"company":"CJ올리브영","role":"공간디자인(인테리어) 담당자","track":"인테리어","loc":"용산","due":"","src":"사람인","id":"","note":"채용 시 마감"},{"company":"메쎄이상","role":"전시부스 및 전시공간 디자이너(3D)","track":"전시","loc":"마포구","due":"2026-11-30","src":"사람인","id":"55585800","note":"마감 지남"}]},"housing":{"criteria":[{"k":"지역","v":"서울 1순위 · 수도권 2순위 (김포·고양·과천·판교 등)"},{"k":"자금","v":"자기자본 1~2억 내외 + 대출 가능 범위"},{"k":"평형","v":"30평대 (전용 74~84㎡ 위주)"},{"k":"자격","v":"만 29세 청년 · 1인 단독 무주택 세대주 · 통장 10년 이상"},{"k":"제외","v":"인천 · 임대 공고(행복주택·전세임대 등)는 알림 대상 아님"}],"listings":[{"name":"김포한강 호수마을 이편한세상3단지 잔여 일반매각","region":"김포","type":"잔여세대","area":"84㎡","pyeong":"30평대","price":"3.73~3.88억","priceMin":3.73,"start":"2026-12-01","end":"2026-12-24","terms":"계약금 10% + 잔금 60일 · 공급금융 무이자 7,500만 포함 시 실현금 2.61~2.74억","elig":"국내 거주 만 19세 이상 · 거주지·소득·통장 무관 · 선착순 동호지정","note":"주택개방 12/10 12:00~16:00 · 계약 12/15~24 GH 본사(수원)","url":"https://www.gh.or.kr/gh/announcement-of-salerental001.do?mode=view&articleNo=65409&articleOffset=0&articleLimit=10","fit":3},{"name":"고양 한신더휴 퍼스트원","region":"고양","type":"민영분양","area":"59·71·84㎡","pyeong":"30평대","price":"6.45~8.46억","priceMin":6.45,"start":"2026-12-01","end":"2026-12-02","terms":"1순위 12/01 · 2순위 12/02 · 계약 12/21~23","elig":"서울=기타지역(수도권) 가능 · 생애최초 1인 가구는 59.87㎡만 추첨","note":"84.96㎡ 8.46억 · 재당첨 없음 · 전매 1년","url":"","fit":2},{"name":"소사 휴먼빌","region":"부천","type":"민영분양","area":"59·84㎡","pyeong":"30평대","price":"4.94~7.88억","priceMin":4.94,"start":"2026-12-01","end":"2026-12-02","terms":"1순위 12/01 · 2순위 12/02 · 계약 12/21~23","elig":"서울=기타지역 가능 · 단독세대 60㎡ 이하만","note":"84㎡ 7.83~7.88억 · 가로주택정비 45세대","url":"","fit":1},{"name":"청량리 롯데캐슬 하이루체 (불법행위 재공급)","region":"서울","type":"무순위","area":"59.93㎡","pyeong":"20평대","price":"8.41억","priceMin":8.41,"start":"2026-12-02","end":"2026-12-02","terms":"접수 12/02 09:00~17:30 · 서류 12/09 · 계약 12/10 · 즉시 입주","elig":"서울 거주 무주택세대주 · 청약통장 불필요 · 추첨 · 재당첨 10년","note":"1세대(104동 203호)뿐","url":"","fit":1},{"name":"금정역 개성로니엘 5차 (임의공급)","region":"군포","type":"임의공급","area":"72.27·81.04㎡","pyeong":"30평대","price":"6.80~7.12억","priceMin":6.8,"start":"2026-12-02","end":"2026-12-04","terms":"접수 12/02~04 09:00~17:30 · 계약 5%+15일 내 중도 5%+잔금 90%","elig":"국내 거주 만 19세 이상 · 추첨 · 비규제 · 재당첨 없음","note":"잔여 52세대 · 2026.12 즉시 입주 · 현금 6.1~6.4억 필요","url":"","fit":1},{"name":"의정부우정 A-1블록 (잔여세대)","region":"의정부","type":"공공분양 잔여","area":"59㎡","pyeong":"20평대","price":"최고 3.9억","priceMin":3.9,"start":"2026-12-07","end":"2026-12-10","terms":"순번 추첨 · 청약통장 불필요","elig":"잔여 433세대 · 순번 추첨","note":"자금 범위에 가장 가까운 건","url":"","fit":2},{"name":"용인반도체클러스터 동일하이빌 파크밸리 2단지","region":"용인","type":"민영분양","area":"59.9·71.8·84.8㎡","pyeong":"30평대","price":"4.32~5.68억","priceMin":4.32,"start":"2026-12-07","end":"2026-12-10","terms":"특공 12/07~08 · 1순위 12/09 · 2순위 12/10","elig":"분양가상한제 · 일반공급 89세대뿐","note":"84.76A 5.68억(최고가)","url":"","fit":2},{"name":"병점복합타운 주복1블록 (공공분양)","region":"화성","type":"공공분양","area":"61~84㎡","pyeong":"30평대","price":"4.96~6.77억","priceMin":4.96,"start":"2026-12-09","end":"2026-12-10","terms":"일반(우선·추첨) 12/09~10 · 발표 12/23","elig":"화성시 거주자 우선공급","note":"726세대 · 서울 거주자는 우선공급 대상 아님","url":"","fit":1},{"name":"향남역 그로브 스위첸 (무순위)","region":"화성","type":"무순위","area":"71.81㎡","pyeong":"20평대","price":"4.49억","priceMin":4.49,"start":"2026-12-01","end":"2026-12-01","terms":"계약 5% · 중도 60% · 잔금 35% · 발표 12/04","elig":"전국 무주택세대구성원 · 비규제","note":"2세대 · 발표일 같아 1인 1건만","url":"","fit":1},{"name":"이천 서희스타힐스 SKY (무순위)","region":"이천","type":"무순위","area":"84A·84C","pyeong":"30평대","price":"6.29~6.55억","priceMin":6.29,"start":"2026-12-01","end":"2026-12-01","terms":"발표 12/04 · 서류·계약 12/08(이천)","elig":"수도권 무주택세대구성원 · 비규제 · 전매 6개월","note":"조합원 취소분 3세대","url":"","fit":1},{"name":"더샵 퍼스트월드 (오피스텔)","region":"서울","type":"오피스텔","area":"84㎡","pyeong":"30평대","price":"9.80~11.11억","priceMin":9.8,"start":"2026-12-01","end":"2026-12-01","terms":"청약금 300만 · 발표 12/04 · 서류·계약 12/05 하루","elig":"서울시 거주자 우선 · 1인 1개권","note":"중랑구 상봉동 308실","url":"","fit":0},{"name":"더샵 분당하이스트(2차)","region":"성남","type":"무순위","area":"74·84㎡","pyeong":"30평대","price":"2.30~2.98억","priceMin":2.3,"start":"2026-11-30","end":"2026-11-30","terms":"접수 11/30 하루 · 발표 12/03 · 서류·계약 12/05","elig":"수도권 거주 무주택세대구성원 · 추첨","note":"판교 인근 30평대 2.3억 — 접수 마감됨, 다음 물량 참고","url":"","fit":2},{"name":"왕숙 한신더휴 센텀 (A-17BL)","region":"남양주","type":"공공분양","area":"59A·59B·59C","pyeong":"20평대","price":"5.99~6.08억","priceMin":5.99,"start":"2026-12-01","end":"2026-12-02","terms":"특공 11/30 · 1순위 12/01 · 2순위 12/02 · 발표 12/08 · 계약 2027-02-15~17","elig":"서울=기타지역(수도권 50% 배정) 가능 · 1인 가구 생애최초 특공 불가","note":"379세대 · 청년 특공 0세대라 실질 통로는 1순위 가점","url":"","fit":1}]},"english":{"level":{"exam":"OPIc IH","pace":"중급 IM2~IM3 · 여유 있는 속도","next":"10회차 · 12/01(화) 21:20","focus":"일상 회화 80% + 미국 구어체 1~2개"},"sessions":[{"n":1,"date":"2026-11-20","day":"금","status":"완료","dur":"1분 51초","topic":"첫 레벨 테스트 — 아침 컨디션 & 좋아하는 색·스타일","good":["I work hard. Very, very hard.","I don't understand your question."],"fixes":[],"idioms":[],"practice":["I'm tired.","This week is busy.","I like green.","I like modern style."],"note":"스스로 문장으로 답하는 습관을 잡는 단계."},{"n":2,"date":"2026-11-23","day":"월","status":"부재중","dur":"—","topic":"07:30 발신 · 음성사서함","good":[],"fixes":[],"idioms":[],"note":"수요일 08:00으로 시간 변경 시도."},{"n":3,"date":"2026-11-25","day":"수","status":"부재중","dur":"—","topic":"08:00 발신 · 미연결","good":[],"fixes":[],"idioms":[],"note":"이날 저녁 21:20 루틴으로 최종 변경."},{"n":4,"date":"2026-11-25","day":"수","status":"완료","dur":"2분 25초","topic":"수요일 저녁 휴식 · 넷플릭스 예능(두뇌 서바이벌)","good":["I don't think about work.","It's so fun.","survival program"],"fixes":[{"from":"Recommend to you.","to":"I totally recommend it. / You should definitely check it out."},{"from":"퇴근하고 I don't think about work.","to":"Once I clock out, I totally switch off. / I leave work at work."},{"from":"Lying down?","to":"Just lounging around. / Chilling on the couch."}],"idioms":[{"expr":"wind down","meaning":"긴장을 풀고 쉬다"},{"expr":"binge-watch","meaning":"드라마·예능을 몰아보다"},{"expr":"leave work at work","meaning":"퇴근 후엔 일 생각을 딱 끊다"},{"expr":"clock out","meaning":"퇴근하다, 일을 끝내다"},{"expr":"chill / lounge around","meaning":"빈둥거리며 편히 쉬다"}],"note":"속도가 빠르고 음질이 고르지 않아 알아듣기 어렵다는 반응 → 다음 회차부터 천천히, 낯선 표현은 바로 쉬운 말로."},{"n":5,"date":"2026-11-26","day":"목","status":"완료","dur":"3분 43초","topic":"퇴근길 여의도 · 동료 집들이·결혼 선물(원앙 캔들)","good":["I visited… I bought a candle for my coworker.","She will marry next year, so I want to give her.","My coworker will love it, I guess."],"fixes":[{"from":"I visited to Pongpidu, Yeouido.","to":"I stopped by 63 Building in Yeouido."},{"from":"She will marry next year.","to":"She's getting married next year."},{"from":"So, so cute shape.","to":"It's shaped so cute. / It's in the shape of cute mandarin ducks."}],"idioms":[{"expr":"pick up","meaning":"들러서 사 오다 (take up은 취미·시간을 시작하다)"},{"expr":"stop by","meaning":"잠깐 들르다"},{"expr":"housewarming (party)","meaning":"집들이"},{"expr":"get married","meaning":"결혼하다"},{"expr":"come in pairs","meaning":"짝을 이루어 나오다, 한 쌍이다"}],"note":"말 속도를 늦추니 흐름이 훨씬 자연스러웠음. mandarin duck → rendering duck, pick up → take up 혼동."},{"n":6,"date":"2026-11-27","day":"금","status":"완료","dur":"2분 57초","topic":"금요일 업무 마무리 · 토요일 집들이 · 집 앞 애견동반 카페","good":["I picked up a mandarin duck candle set.","That cafe has very delicious coffee and… pet-friendly."],"fixes":[{"from":"Today I work.","to":"I worked today. / I wrapped up work."},{"from":"I will go to my coworker's house for a party.","to":"I'm going to my coworker's housewarming party."},{"from":"In front of my house.","to":"Right in front of my place."},{"from":"Space.","to":"It's really spacious."}],"idioms":[{"expr":"wrap up","meaning":"일·하루를 마무리하다"},{"expr":"take it easy","meaning":"편히 쉬다"},{"expr":"right in front of my place","meaning":"우리 집 바로 앞에"},{"expr":"pet-friendly","meaning":"반려동물 동반 가능한"},{"expr":"spacious","meaning":"공간이 널찍한"}],"note":"전날 배운 표현을 통화에서 바로 응용함."},{"n":7,"date":"2026-11-28","day":"토","status":"부재중","dur":"—","topic":"60초 내 미응답","good":[],"fixes":[],"idioms":[],"note":"다음 날 21:20으로."},{"n":8,"date":"2026-11-29","day":"일","status":"완료","dur":"3분 31초","topic":"일요일 늦잠 · 집청소 3시간 · 집들이 음식과 선물 배송 지연","good":["I eat— I ate, uh, steak and lasagna.","I'm going to give her my present tomorrow."],"fixes":[{"from":"She is very, very good cooker.","to":"She's a really good cook. (cooker는 조리기구)"},{"from":"Sleeping at 2:00 PM.","to":"I slept in until 2:00 PM."},{"from":"I'm doing only clean my house during 3 hours.","to":"I spent three hours cleaning up my place."},{"from":"I was already start going to her home at 11:00 AM.","to":"I had already left for her place at 11:00 AM."}],"idioms":[{"expr":"sleep in","meaning":"늦잠 자다"},{"expr":"clean up","meaning":"말끔히 치우다"},{"expr":"a great cook","meaning":"요리를 잘하는 사람 (cooker는 조리기구)"},{"expr":"leave for (a place)","meaning":"~를 향해 출발하다"},{"expr":"catch up (with someone)","meaning":"밀린 이야기를 나누다, 안부를 묻다"}],"note":"I eat → I ate 스스로 교정, 긴 상황 설명을 끝까지 이어감."},{"n":9,"date":"2026-11-30","day":"월","status":"연기","dur":"53초","topic":"월요일 밤 피로로 12/01 21:20으로 연기","good":[],"fixes":[],"idioms":[],"practice":["I'm exhausted.","Can we do this tomorrow?"],"note":"오늘 지쳐서 내일로 미룰 때 쓰는 표현."}]},"creator":{"trial":{"rule":"하루 5개씩 신청 여부 확인 · 서울·세종 · 리빙 > 맛집 > 카페 > 패션 > 뷰티","blocked":true,"blockedNote":"관심분야가 아직 정해지지 않아 큐가 멈춰 있어요. 분야만 정하면 매일 5개씩 후보를 올려 승인만 받는 방식으로 돌릴 수 있어요.","categories":["패션·의류","뷰티","리빙·인테리어","맛집·카페","여행·숙소","디지털·가전","반려동물","도서·문화"],"picks":[],"empty":"오늘 추천 5건은 탐색 중이에요 — 채워지면 여기와 ‘오늘 확인할 체험단’ 박스에 같이 올라옵니다."}},"commands":{"jobs":["오늘 마감인 공고 중 지원할 것만 다시 추려줘","어반플레이 공고 요약해서 지원할지 판단하게 해줘","코스알엑스 VMD 지원 서류 초안 잡아줘","Career_Master_DB에서 이 공고에 맞는 문장만 뽑아줘"],"housing":["향남역 그로브·이천 서희·더샵 중 오늘 접수할 1건 골라줘","김포 호수마을 실현금이랑 계약 조건 다시 계산해줘","30평대 5억 이하 수도권 공고만 다시 찾아줘 (인천 제외)"],"english":["10회차 영어 전화 복습 카드 5개 만들어줘","지난 회차 숙어로 짧은 대화 예문 만들어줘","오늘 통화 주제 하나 정해줘"],"creator":["오늘 추천 체험단 중 1번, 2번 신청해줘","체험단 관심분야 정했으니 하루 5개씩 신청 도와줘","오늘 추천 체험단 다시 찾아서 5개 채워줘"]},"office":{"title":"뿡빵이 비서실","note":"자작나무 합판 · 테라조 바닥 · 코랄 레드 파이프 · 두 사람이 나란히 쓰는 오크 책상","pins":[{"key":"bbung","label":"뿡빵이"},{"key":"chatgpt","label":"ChatGPT"},{"key":"briefing","label":"브리핑"},{"key":"docs","label":"서류·노트"}]}}</script>
 <script>
 (function () {
   "use strict";
   var D = JSON.parse(document.getElementById("geona-data").textContent);
-  var LSKEY = "geona-dashboard-v1";
+  var LSKEY = "geona-dashboard-v2";
 
   /* ---------- state ---------- */
   var S = {};
@@ -968,15 +983,14 @@ footer b{color:var(--muted); font-weight:600}
   var NOW = new Date();
   var TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
-  function dd(s) { var t = pd(s); if (!t) return null; return Math.round((t - TODAY) / 864e5); }
-  function ddayText(n) { if (n === null) return ""; if (n === 0) return "D-DAY"; return n > 0 ? "D-" + n : "D+" + (-n); }
   function md(s) { var t = pd(s); return t ? (t.getMonth() + 1) + "/" + pad(t.getDate()) : ""; }
   function korDate(s) { var t = pd(s); return t ? (t.getMonth() + 1) + "월 " + t.getDate() + "일 (" + DOW[t.getDay()] + ")" : ""; }
-  function tone(n) { if (n === null) return "calm"; if (n < 0) return "calm"; if (n <= 1) return "hot"; if (n <= 4) return "warn"; if (n <= 10) return "ok"; return "calm"; }
-  function todayLabel() {
-    return TODAY.getFullYear() + "-" + pad(TODAY.getMonth() + 1) + "-" + pad(TODAY.getDate()) + " (" + DOW[TODAY.getDay()] + ")";
-  }
+  function dd(s) { var t = pd(s); if (!t) return null; return Math.round((t - TODAY) / 864e5); }
+  function ddayText(n) { if (n === null) return ""; if (n === 0) return "D-DAY"; return n > 0 ? "D-" + n : "D+" + (-n); }
+  function tone(n) { if (n === null || n < 0) return "calm"; if (n <= 1) return "hot"; if (n <= 4) return "warn"; if (n <= 10) return "ok"; return "calm"; }
   var ISODAY = TODAY.getFullYear() + "-" + pad(TODAY.getMonth() + 1) + "-" + pad(TODAY.getDate());
+  function todayLabel() { return ISODAY + " (" + DOW[TODAY.getDay()] + ")"; }
+  function hhmm() { return pad(NOW.getHours()) + ":" + pad(NOW.getMinutes()); }
 
   /* ---------- toast & copy ---------- */
   var toastEl = $("#toast"), toastT = null;
@@ -986,10 +1000,14 @@ footer b{color:var(--muted); font-weight:600}
     clearTimeout(toastT);
     toastT = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
   }
-  function copyText(text, okMsg) {
+  function copyText(text, okMsg, sel) {
     var done = function (ok) {
-      if (ok) toast(okMsg || "복사했어요 · 채팅에 붙여넣으면 돼요");
-      else toast("복사가 안 됐어요 — " + (text.length > 40 ? text.slice(0, 40) + "…" : text));
+      if (ok) {
+        toast(okMsg || "복사했어요 · 피클 채팅에 붙여넣으면 돼요");
+        if (sel) { sel.classList.add("copied"); setTimeout(function () { sel.classList.remove("copied"); }, 900); }
+      } else {
+        toast("복사가 안 됐어요 — " + (text.length > 40 ? text.slice(0, 40) + "…" : text));
+      }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { legacy(); });
@@ -1033,21 +1051,20 @@ footer b{color:var(--muted); font-weight:600}
 
   /* ---------- tabs ---------- */
   var TABS = [
-    { id: "overview", label: "한눈에 보기", short: "홈" },
-    { id: "jobs", label: "채용·취업", short: "채용" },
-    { id: "housing", label: "주택청약", short: "청약" },
+    { id: "today", label: "오늘", short: "오늘" },
+    { id: "jobs", label: "채용", short: "채용" },
+    { id: "housing", label: "청약", short: "청약" },
     { id: "english", label: "영어 노트", short: "영어" },
-    { id: "creator", label: "체험단·SNS·블로그", short: "콘텐츠" },
-    { id: "todo", label: "일정·할일", short: "할일" }
+    { id: "creator", label: "콘텐츠", short: "콘텐츠" }
   ];
   function goTab(id, noScroll) {
-    if (!TABS.some(function (t) { return t.id === id; })) id = "overview";
+    if (!TABS.some(function (t) { return t.id === id; })) id = "today";
     set("tab", id);
     $$(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-" + id); });
     $$("#tabs .tab, #bottomNav button").forEach(function (b) {
       var on = b.dataset.tab === id;
       b.setAttribute("aria-selected", on ? "true" : "false");
-      if (on && b.scrollIntoView && b.parentElement.scrollWidth > b.parentElement.clientWidth) {
+      if (on && b.scrollIntoView && b.parentElement && b.parentElement.scrollWidth > b.parentElement.clientWidth) {
         b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
       }
     });
@@ -1062,7 +1079,7 @@ footer b{color:var(--muted); font-weight:600}
   }).join("");
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-tab]");
-    if (b && (b.classList.contains("tab") || b.parentElement.id === "bottomNav")) {
+    if (b && (b.classList.contains("tab") || (b.parentElement && b.parentElement.id === "bottomNav"))) {
       e.preventDefault();
       goTab(b.dataset.tab);
     }
@@ -1076,154 +1093,148 @@ footer b{color:var(--muted); font-weight:600}
   var staleD = dd(D.asOf);
   if (staleD !== null && staleD < 0) {
     $("#staleNote").innerHTML =
-      '<div class="note-strip stale"><div><b>' + Math.abs(staleD) + "일 지난 데이터예요.</b> D-day는 오늘 기준으로 다시 계산했지만, 공고·일정은 그 사이 바뀌었을 수 있어요. 채팅으로 “대시보드 최신화해줘”라고 하면 새로 만들어 드려요.</div></div>";
+      '<div class="note-strip stale"><div><b>' + Math.abs(staleD) + "일 지난 데이터예요.</b> D-day는 오늘 기준으로 다시 계산했지만, 일정·공고는 그 사이 바뀌었을 수 있어요. 피클 채팅에 “대시보드 최신화해줘”라고 하면 새로 만들어 드려요.</div></div>";
   }
 
-  /* ---------- dday chips ---------- */
-  $("#ddayRow").innerHTML = D.ddays.map(function (d) {
-    var n = dd(d.date);
-    var cls = (n !== null && n < 0) ? "dday past" : "dday";
-    var k = n === 0 && d.time ? d.time : ddayText(n);
-    return '<div class="' + cls + '" data-tone="' + esc(d.tone) + '">' +
-      '<span class="k">' + esc(k || md(d.date)) + "</span>" +
+  /* ---------- today strip ---------- */
+  var T = D.today || { boxes: [] };
+  $("#todayStrip").innerHTML = (T.strip || []).map(function (d) {
+    return '<div class="dday" data-tone="' + esc(d.tone || "calm") + '">' +
+      '<span class="k">' + esc(d.k) + "</span>" +
       "<span>" + esc(d.label) + "</span>" +
       (d.note ? '<span class="n">' + esc(d.note) + "</span>" : "") +
       "</div>";
   }).join("");
 
-  /* ---------- overview ---------- */
-  $("#todayTitle").textContent = korDate(ISODAY);
-  $("#agendaList").innerHTML = D.todayAgenda.map(function (a) {
-    return '<li data-kind="' + esc(a.kind) + '"><div class="t">' + esc(a.time) + "</div><div><div class=\"x\">" +
-      esc(a.title) + '</div><div class="s">' + esc(a.sub) + "</div></div></li>";
-  }).join("");
-
-  $("#briefList").innerHTML = D.briefLines.map(function (b) {
-    return '<li><div class="k">' + esc(b.k) + '</div><div class="v">' + esc(b.v) + "</div></li>";
-  }).join("");
-
-  // stats
-  (function () {
-    var openJobs = D.jobs.waiting.length;
-    var soon = D.jobs.postings.filter(function (p) { var n = dd(p.due); return n !== null && n >= 0 && n <= 7; }).length;
-    var doneS = D.english.sessions.filter(function (s) { return s.status === "완료"; }).length;
-    var idioms = D.english.sessions.reduce(function (a, s) { return a + (s.idioms || []).length; }, 0);
-    var houseFit = D.housing.listings.filter(function (h) { var e = dd(h.end); return h.priceMin <= 4.6 && e !== null && e >= 0; }).length;
-    var tiles = [
-      { l: "결과 대기 지원", v: openJobs, u: "건", f: "아난티 · UHC · 동양건설산업" },
-      { l: "이번 주 마감 공고", v: soon, u: "건", f: "7일 안에 끝나요" },
-      { l: "영어 통화", v: doneS, u: "회 완료", f: "숙어 " + idioms + "개 누적" },
-      { l: "룩북 업로드", v: D.creator.snap.done + "/" + D.creator.snap.total, u: "", f: "다음 " + md("2026-12-02") + " · 4번" },
-      { l: "청약 후보", v: houseFit, u: "건", f: "자금·지역 근접" }
-    ];
-    $("#statGrid").innerHTML = tiles.map(function (t) {
-      return '<div class="stat"><div class="l">' + esc(t.l) + '</div><div class="v">' + esc(t.v) +
-        (t.u ? " <small>" + esc(t.u) + "</small>" : "") + '</div><div class="f">' + esc(t.f) + "</div></div>";
-    }).join("");
-  })();
-
-  function routineHTML(r) {
-    return '<div class="routine" data-tone="' + esc(r.tone) + '">' +
-      '<div><div class="nm">' + esc(r.name) + '</div><div class="wh">' + esc(r.when) + '</div></div>' +
-      '<div style="text-align:right"><span class="pill" data-tone="' + (r.tone === "warn" ? "warn" : r.tone === "calm" ? "calm" : "ok") + '">' + esc(r.state) + "</span>" +
-      '<div class="wh" style="margin-top:4px">' + esc(r.next) + "</div></div>" +
-      (r.note ? '<div class="nt">' + esc(r.note) + "</div>" : "") + "</div>";
+  /* ---------- 오늘의 박스 ---------- */
+  function pickItem(p, i) {
+    return {
+      lead: String(i + 1),
+      title: p.title || p.name || "",
+      sub: [p.brand || p.shop, p.benefit || p.reward, p.area].filter(Boolean).join(" · "),
+      meta: [p.note, p.due ? "마감 " + md(p.due) : "", p.require].filter(Boolean).join(" · "),
+      tag: p.platform || "체험단",
+      tagTone: "accent",
+      link: p.url ? { label: "공고 열기", url: p.url } : null,
+      check: true
+    };
   }
-  $("#routineList").innerHTML = D.routines.map(routineHTML).join("");
-  $("#routineList2").innerHTML = D.routines.map(routineHTML).join("");
-
-  // week strip
-  (function () {
-    var html = "";
-    for (var i = 0; i < 7; i++) {
-      var dt = new Date(TODAY.getTime() + i * 864e5);
-      var iso = dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate());
-      var evs = D.calendar.events.filter(function (e) { return e.date === iso; });
-      html += '<div class="day-col' + (i === 0 ? " is-today" : "") + '" data-day="' + iso + '">' +
-        '<div class="dow">' + DOW[dt.getDay()] + '</div><div class="dn">' + dt.getDate() + "</div><ul>" +
-        evs.slice(0, 4).map(function (e) { return '<li data-kind="' + esc(e.kind) + '">' + esc(e.label) + "</li>"; }).join("") +
-        (evs.length > 4 ? '<li style="color:var(--muted-2)">+' + (evs.length - 4) + "</li>" : "") +
-        "</ul></div>";
+  function boxItems(b) {
+    if (b.source === "trial") {
+      var picks = (D.creator && D.creator.trial && D.creator.trial.picks) || [];
+      return picks.map(pickItem);
     }
-    $("#weekStrip").innerHTML = html;
-    $$("#weekStrip .day-col").forEach(function (c) {
-      c.addEventListener("click", function () {
-        set("calDay", c.dataset.day);
-        goTab("todo");
-        renderCal();
-      });
-    });
-  })();
-
-  /* ---------- command bars ---------- */
-  $$(".cmd").forEach(function (box) {
-    var key = box.dataset.cmd;
-    var items = (D.commands && D.commands[key]) || [];
-    box.innerHTML = '<div class="cmd-head">💬 <b>채팅으로 시키기</b> — 누르면 복사돼요</div><div class="cmd-list">' +
-      items.map(function (c) {
-        return '<button class="cmd-btn" data-copy="' + esc(c) + '"><span>' + esc(c) + '</span><span class="ci">복사</span></button>';
+    return b.items || [];
+  }
+  function itemHTML(b, it, i) {
+    var key = b.id + ":" + i, done = !!(g("done", {}) || {})[key];
+    return '<div class="b-item' + (done ? " done" : "") + '" data-row="' + esc(key) + '">' +
+      '<span class="lead"' + (it.leadTone ? ' data-tone="' + esc(it.leadTone) + '"' : ' data-tone="calm"') + '>' + esc(it.lead || "·") + "</span>" +
+      "<div><div class=\"tt\">" + esc(it.title) + "</div>" +
+      (it.sub ? '<div class="ss">' + esc(it.sub) + "</div>" : "") +
+      (it.meta ? '<div class="mm">' + esc(it.meta) + "</div>" : "") +
+      "</div>" +
+      '<div class="rt">' +
+      (it.tag ? '<span class="pill" data-tone="' + esc(it.tagTone || "calm") + '">' + esc(it.tag) + "</span>" : "") +
+      (it.link && it.link.url ? '<a class="lnk" href="' + esc(it.link.url) + '" target="_blank" rel="noopener">' + esc(it.link.label || "열기") + "</a>" : "") +
+      (it.check ? '<button class="cbx" data-check="' + esc(key) + '" aria-pressed="' + done + '" aria-label="완료 표시">✓</button>' : "") +
+      "</div></div>";
+  }
+  function promptBlock(list) {
+    if (!list || !list.length) return "";
+    return '<div class="prompts"><div class="pl">업무 요청 프롬프트 · 누르면 복사</div>' +
+      list.map(function (c) {
+        return '<button class="prompt" data-copy="' + esc(c) + '"><span class="pt">' + esc(c) + '</span><span class="pc">프롬프트 복사</span></button>';
       }).join("") + "</div>";
-  });
+  }
+  function boxHTML(b) {
+    var items = boxItems(b);
+    var h = '<section class="box" data-tone="' + esc(b.tone || "calm") + '" data-box="' + esc(b.id) + '">' +
+      '<div class="box-head"><div><span class="eyebrow">' + esc(b.eyebrow || "") + "</span><h3>" + esc(b.title) + "</h3>" +
+      (b.hint ? '<p class="box-hint">' + esc(b.hint) + "</p>" : "") + "</div>" +
+      (b.badge ? '<span class="pill" data-tone="' + esc(b.badgeTone || (b.tone === "hot" ? "hot" : "calm")) + '">' + esc(b.badge) + "</span>" : "") +
+      "</div>";
+    if (items.length) h += '<div class="b-items">' + items.map(function (it, i) { return itemHTML(b, it, i); }).join("") + "</div>";
+    else if (b.empty) h += '<div class="box-empty"><span>·</span><span>' + esc(b.empty) + "</span></div>";
+    if (b.note) h += '<div class="box-note">' + esc(b.note) + "</div>";
+    if (b.links && b.links.length) {
+      h += '<div class="box-links">' + b.links.map(function (l) {
+        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>";
+      }).join("") + "</div>";
+    }
+    return h + promptBlock(b.prompts) + "</section>";
+  }
+  function renderToday() {
+    if (T.headline) {
+      $("#headline").innerHTML = '<div class="note-strip"><div><b>' + esc(korDate(ISODAY)) + " · " + esc(T.headline.k || "오늘") + "</b> " + esc(T.headline.v) + "</div></div>";
+    }
+    $("#todayBoxes").innerHTML = (T.boxes || []).map(boxHTML).join("");
+  }
+  renderToday();
+
+  /* 저장된 체크 반영 */
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-copy]");
-    if (b) copyText(b.dataset.copy);
+    var b = e.target.closest("[data-check]");
+    if (b) {
+      var m = g("done", {}) || {}, k = b.dataset.check;
+      if (m[k]) delete m[k]; else m[k] = 1;
+      set("done", m);
+      var row = b.closest(".b-item");
+      if (row) row.classList.toggle("done", !!m[k]);
+      b.setAttribute("aria-pressed", String(!!m[k]));
+      return;
+    }
+    var c = e.target.closest("[data-copy]");
+    if (c) copyText(c.dataset.copy, null, c);
+  });
+
+  /* ---------- 탭별 업무 요청 프롬프트 ---------- */
+  $$(".cmd").forEach(function (box) {
+    var items = (D.commands && D.commands[box.dataset.cmd]) || [];
+    box.innerHTML = promptBlock(items);
   });
 
   /* ---------- 뿡빵이 비서실 ---------- */
+  function scheduleItems() {
+    var b = (T.boxes || []).filter(function (x) { return x.id === "schedule"; })[0];
+    return b ? (b.items || []) : [];
+  }
+  function hotBoxes() {
+    return (T.boxes || []).filter(function (b) { return b.tone === "hot" && boxItems(b).length; });
+  }
+  function allBoxItems() {
+    var out = [];
+    (T.boxes || []).forEach(function (b) { boxItems(b).forEach(function (it) { out.push({ box: b, it: it }); }); });
+    return out;
+  }
   function nextSlot() {
-    var slots = [
-      { h: 9, m: 5, l: "아침 브리핑", d: [0, 1, 2, 3, 4, 5, 6] },
-      { h: 10, m: 5, l: "청약 공고 확인", d: [0, 1, 2, 3, 4, 5, 6] },
-      { h: 12, m: 30, l: "채용공고 추천", d: [1] },
-      { h: 20, m: 0, l: "수영", d: [2, 4] },
-      { h: 21, m: 20, l: "영어 전화", d: [0, 1, 2, 3, 4, 5, 6] },
-      { h: 21, m: 35, l: "룩북 업로드", d: [1, 3, 5] }
-    ];
-    var now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
-    for (var k = 0; k < 8; k++) {
-      var day = (now.getDay() + k) % 7;
-      var cands = slots.filter(function (s) { return s.d.indexOf(day) >= 0; })
-        .sort(function (a, b) { return (a.h * 60 + a.m) - (b.h * 60 + b.m); });
-      for (var i = 0; i < cands.length; i++) {
-        var mins = cands[i].h * 60 + cands[i].m;
-        if (k > 0 || mins > cur) return { l: cands[i].l, time: pad(cands[i].h) + ":" + pad(cands[i].m), day: k };
-      }
-    }
-    return null;
+    var cur = NOW.getHours() * 60 + NOW.getMinutes(), best = null;
+    scheduleItems().forEach(function (it) {
+      var m = /^(\d{1,2}):(\d{2})$/.exec(it.lead || "");
+      if (!m) return;
+      var mins = +m[1] * 60 + +m[2];
+      if (mins >= cur && (!best || mins < best.mins)) best = { mins: mins, l: it.title, time: pad(+m[1]) + ":" + m[2] };
+    });
+    return best;
   }
   var officeKey = g("office", "bbung");
   function opRow(t, x, s) {
-    return '<div class="op-row"><span class="t">' + esc(t) + '</span><span class="x">' + x + "</span><span>" + (s || "") + "</span></div>";
+    return '<div class="op-row"><span class="t">' + esc(t) + "</span><span class=\"x\">" + x + "</span><span>" + (s || "") + "</span></div>";
   }
   function opPill(text, toneName) {
     return '<span class="pill" data-tone="' + toneName + '" style="font-size:10px; padding:2px 7px">' + esc(text) + "</span>";
   }
   function summaryPrompt() {
-    var done = g("todo", {}) || {}, L = [];
-    L.push("[거나님 대시보드 요약 · " + todayLabel() + " " + pad(NOW.getHours()) + ":" + pad(NOW.getMinutes()) + "]");
-    L.push("");
-    L.push("■ 오늘 일정");
-    if (!D.todayAgenda.length) L.push("- 없음");
-    D.todayAgenda.forEach(function (a) {
-      L.push("- " + (a.time || "—") + " " + a.title + (a.sub ? " (" + a.sub + ")" : ""));
-    });
-    L.push("");
-    L.push("■ 한 줄 정리");
-    D.briefLines.forEach(function (b) { L.push("- " + b.k + ": " + b.v); });
-    var open = D.todos.filter(function (t) { return !done[t.id]; });
-    L.push("");
-    L.push("■ 할 일 (" + open.length + "건)");
-    if (!open.length) L.push("- 없음");
-    open.slice(0, 8).forEach(function (t) {
-      L.push("- " + t.title + (t.due ? " · " + md(t.due) + " " + ddayText(dd(t.due)) : "") + (t.note ? " (" + t.note + ")" : ""));
-    });
-    var soonJobs = D.jobs.postings.filter(function (p) { var n = dd(p.due); return n !== null && n >= 0 && n <= 14; })
-      .sort(function (a, b) { return dd(a.due) - dd(b.due); }).slice(0, 5);
-    L.push("");
-    L.push("■ 마감 임박 공고");
-    if (!soonJobs.length) L.push("- 없음");
-    soonJobs.forEach(function (p) {
-      L.push("- " + ddayText(dd(p.due)) + " " + p.company + " " + p.role + (p.note ? " · " + p.note : ""));
+    var done = g("done", {}) || {}, L = [];
+    L.push("[거나님 대시보드 요약 · " + todayLabel() + " " + hhmm() + "]");
+    (T.boxes || []).forEach(function (b) {
+      var items = boxItems(b).filter(function (x, i) { return !done[b.id + ":" + i]; });
+      L.push("");
+      L.push("■ " + b.title + (items.length ? " (" + items.length + ")" : ""));
+      if (!items.length) L.push("- 없음");
+      items.forEach(function (it) {
+        L.push("- " + (it.lead ? it.lead + " " : "") + it.title + (it.sub ? " · " + it.sub : "") + (it.meta ? " (" + it.meta + ")" : ""));
+      });
     });
     L.push("");
     L.push("위 내용으로 오늘 우선순위 3개를 정하고, 각각 30분 안에 끝낼 첫 행동까지 적어줘. 고정 일정(수영·영어 전화) 시간은 비워 두고 남는 시간에 맞춰서.");
@@ -1231,70 +1242,47 @@ footer b{color:var(--muted); font-weight:600}
   }
   function officePanelHTML(key) {
     if (key === "chatgpt") {
-      var soonJ = D.jobs.postings.filter(function (p) { var n = dd(p.due); return n !== null && n >= 0 && n <= 14; });
-      var openT = D.todos.filter(function (t) { return !(g("todo", {}) || {})[t.id]; }).length;
-      var first = D.todayAgenda[0];
+      var all = allBoxItems().length;
       return '<div class="op-title"><span class="dot" style="background:#10a37f"></span>ChatGPT 협업</div>' +
         '<div class="op-sub">오른쪽 책상 동료예요 · 요약을 복사해 붙여넣으면 같이 정리해 줘요</div><div class="op-list">' +
-        opRow("오늘", D.todayAgenda.length + '개 일정' + (first ? '<span class="s">' + esc(first.time) + " " + esc(first.title) + "</span>" : ""), opPill("요약", "ok")) +
-        opRow("할 일", openT + "건 남음", opPill("할 일", "accent")) +
-        opRow("공고", soonJ.length + "건 마감 임박", opPill("관심", "calm")) +
+        opRow("오늘", all + "건 확인", opPill("박스", "ok")) +
+        opRow("급한 것", hotBoxes().length + "개 박스", opPill("마감", "hot")) +
         '</div><div class="op-actions"><a class="op-btn primary" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a>' +
         '<button class="op-btn" data-gpt-prompt="1">현재 요약 프롬프트 복사</button></div>';
     }
     if (key === "briefing") {
-      var soon = D.jobs.postings.filter(function (p) { var n = dd(p.due); return n !== null && n >= 0 && n <= 7; })
-        .sort(function (a, b) { return dd(a.due) - dd(b.due); }).slice(0, 3);
-      var house = D.housing.listings.filter(function (h) { var n = dd(h.end); return n !== null && n >= 0 && n <= 7; })
-        .sort(function (a, b) { return dd(a.end) - dd(b.end); }).slice(0, 2);
+      var rows = "";
+      hotBoxes().forEach(function (b) {
+        boxItems(b).slice(0, 2).forEach(function (it) {
+          rows += opRow(it.lead || b.eyebrow, esc(it.title) + '<span class="s">' + esc(it.sub || "") + "</span>", opPill(b.title, "hot"));
+        });
+      });
+      if (!rows) rows = opRow("오늘", "오늘 마감인 건 없어요", opPill("여유", "ok"));
       return '<div class="op-title"><span class="dot"></span>브리핑 화면</div>' +
-        '<div class="op-sub">모니터에 마감과 접수만 띄워 뒀어요</div><div class="op-list">' +
-        soon.map(function (p) { return opRow(ddayText(dd(p.due)), esc(p.company) + '<span class="s">' + esc(p.role) + "</span>", opPill("채용", "accent")); }).join("") +
-        house.map(function (h) { return opRow(ddayText(dd(h.end)), esc(h.name) + '<span class="s">접수 ' + esc(md(h.start)) + "~" + esc(md(h.end)) + "</span>", opPill("청약", "calm")); }).join("") +
-        "</div><div class=\"op-actions\"><button class=\"op-btn primary\" data-jump=\"jobs\">채용·취업</button>" +
-        '<button class="op-btn" data-jump="housing">주택청약</button>' +
-        '<button class="op-btn" data-copy="오늘 브리핑 다시 정리해줘">브리핑 요청</button></div>';
+        '<div class="op-sub">모니터에 오늘 마감만 띄워 뒀어요</div><div class="op-list">' + rows + "</div>" +
+        '<div class="op-actions"><button class="op-btn primary" data-jump="jobs">채용</button>' +
+        '<button class="op-btn" data-jump="housing">청약</button>' +
+        '<button class="op-btn" data-copy="오늘 마감인 것만 다시 정리해줘">마감만 정리</button></div>';
     }
     if (key === "docs") {
       var doneS = D.english.sessions.filter(function (s) { return s.status === "완료"; }).length;
-      var idioms = D.english.sessions.reduce(function (a, s) { return a + (s.idioms || []).length; }, 0);
       return '<div class="op-title"><span class="dot" style="background:var(--accent)"></span>서류와 노트</div>' +
         '<div class="op-sub">데스크 위 서류 뭉치 = 이력서, 옆의 노트 = 영어 기록</div><div class="op-list">' +
         opRow("남은 일", esc(D.jobs.docs.todo), opPill("진행", "warn")) +
-        opRow("영어", "통화 " + doneS + "회 · 숙어 " + idioms + "개<span class=\"s\">다음 " + esc(D.english.level.next) + "</span>", opPill("노트", "accent")) +
-        opRow("포트폴리오", "기존 이력서 6종 · PDF 1종", "") +
+        opRow("영어", "통화 " + doneS + "회 완료", opPill("노트", "accent")) +
         "</div><div class=\"op-actions\"><button class=\"op-btn primary\" data-jump=\"english\">영어 노트</button>" +
         '<button class="op-btn" data-copy="이력서 마스터시트랑 포트폴리오 정리 도와줘">서류 정리 요청</button></div>';
     }
-    if (key === "board") {
-      var s2 = D.creator.snap;
-      return '<div class="op-title"><span class="dot" style="background:var(--butter)"></span>핀보드</div>' +
-        '<div class="op-sub">이번 주에 붙여 둔 콘텐츠 일정</div><div class="op-list">' +
-        opRow("체험단", "관심분야 설정 대기 · 하루 5개", opPill("멈춤", "warn")) +
-        opRow("블로그", "네이버블로그 " + esc(D.creator.blog.next) + ' <span class="s">' + esc(D.creator.blog.volume) + "</span>", opPill("일요일", "calm")) +
-        opRow("룩북", esc(s2.done + "/" + s2.total) + ' <span class="s">다음 4번 · 수 21:30</span>', opPill("월수금", "calm")) +
-        "</div><div class=\"op-actions\"><button class=\"op-btn primary\" data-jump=\"creator\">체험단·SNS</button>" +
-        '<button class="op-btn" data-copy="체험단 관심분야 정해서 하루 5개씩 신청 시작하자">체험단 시작</button></div>';
-    }
-    if (key === "routine") {
-      var pick = D.routines.filter(function (r) { return ["☀️ 아침 브리핑", "🏠 청약 공고 확인", "💼 채용공고 추천", "📞 영어 전화"].indexOf(r.name) >= 0; });
-      return '<div class="op-title"><span class="dot" style="background:var(--butter)"></span>자동 알림</div>' +
-        '<div class="op-sub">사인에 불이 들어오면 돌고 있다는 뜻이에요</div><div class="op-list">' +
-        pick.map(function (r) { return opRow(r.when.replace(/^매일 |^매주 /, ""), esc(r.name.replace(/^\S+\s/, "")) + '<span class="s">다음 ' + esc(r.next) + "</span>", opPill(r.state, "ok")); }).join("") +
-        "</div><div class=\"op-actions\"><button class=\"op-btn primary\" data-jump=\"todo\">일정·할일</button>" +
-        '<button class="op-btn" data-copy="아침 브리핑을 매일 10시 한 번으로 통합해줘">10시 통합 요청</button></div>';
-    }
+    var sch = scheduleItems();
     return '<div class="op-title"><span class="dot" style="background:var(--accent)"></span>뿡빵이가 지금 보는 것</div>' +
-      '<div class="op-sub">오늘 일정과 다음 알림을 계속 확인하고 있어요</div><div class="op-list">' +
-      D.todayAgenda.slice(0, 4).map(function (a) {
-        return '<div class="op-row"><span class="t">' + esc(a.time) + '</span><span class="x">' + esc(a.title) + '</span><span></span></div>';
-      }).join("") +
-      "</div><div class=\"op-actions\"><button class=\"op-btn primary\" data-jump=\"todo\">일정·할일</button>" +
-      '<button class="op-btn" data-copy="오늘 할 일 다시 정리해줘">브리핑 다시 받기</button></div>';
+      '<div class="op-sub">오늘 확인할 것만 모아 뒀어요</div><div class="op-list">' +
+      (sch.length ? sch.slice(0, 4).map(function (a) {
+        return '<div class="op-row"><span class="t">' + esc(a.lead || "—") + '</span><span class="x">' + esc(a.title) + '</span><span></span></div>';
+      }).join("") : '<div class="op-row"><span class="t">—</span><span class="x">오늘 등록된 일정이 없어요</span><span></span></div>') +
+      '</div><div class="op-actions"><button class="op-btn primary" data-jump="today">오늘 박스</button>' +
+      '<button class="op-btn" data-copy="오늘 우선순위 3개만 정해줘">우선순위 요청</button></div>';
   }
   function renderOffice() {
-    var stage = $("#officeStage");
-    if (stage) stage.dataset.pins = "1";
     var pins = (D.office && D.office.pins) || [];
     $("#officeLegend").innerHTML = pins.map(function (p) {
       return '<button data-hot="' + esc(p.key) + '" aria-pressed="' + (p.key === officeKey) + '">' + esc(p.label) + "</button>";
@@ -1307,44 +1295,32 @@ footer b{color:var(--muted); font-weight:600}
       b.addEventListener("click", function () { goTab(b.dataset.jump); });
     });
     var n2 = nextSlot();
-    var now = new Date();
-    $("#officeLive").innerHTML = '<i></i><span>지금 <b>' + pad(now.getHours()) + ":" + pad(now.getMinutes()) + "</b>" +
-      (n2 ? " · 다음 " + esc(n2.time) + " " + esc(n2.l) : "") + "</span>";
+    $("#officeLive").innerHTML = '<i></i><span>지금 <b>' + hhmm() + "</b>" +
+      (n2 ? " · 다음 " + esc(n2.time) + " " + esc(n2.l) : " · 오늘 일정 끝") + "</span>";
     var bb = $("#officeBubble");
-    if (bb) bb.innerHTML = '<b>뿡빵이</b>' + (n2 ? "다음은 " + esc(n2.time) + " " + esc(n2.l) + "이에요." : "오늘 일정은 다 끝났어요. 내일 봬요!") + " 핀을 눌러 보세요.";
+    if (bb) bb.innerHTML = n2 ? "다음은 " + esc(n2.time) + " " + esc(n2.l) + "이에요." : "오늘 남은 일정은 없어요.";
   }
 
-  /* 클로버 뿡빵이: 누르면 반가워하며 점프 + 뿡빵이 핀 선택 */
   (function () {
     var cl = $("#cloverAnchor");
     if (!cl) return;
     var t = null;
     cl.addEventListener("click", function () {
       officeKey = "bbung"; set("office", "bbung"); renderOffice();
-      cl.classList.remove("joy");
-      void cl.offsetWidth;
-      cl.classList.add("joy");
-      clearTimeout(t);
-      t = setTimeout(function () { cl.classList.remove("joy"); }, 1300);
+      cl.classList.remove("joy"); void cl.offsetWidth; cl.classList.add("joy");
+      clearTimeout(t); t = setTimeout(function () { cl.classList.remove("joy"); }, 1300);
     });
   })();
-
-  /* ChatGPT 동료: 누르면 통통 튀고 협업 패널로 전환 */
   (function () {
     var gp = $("#gptAnchor");
     if (!gp) return;
     var t = null;
     gp.addEventListener("click", function () {
       officeKey = "chatgpt"; set("office", "chatgpt"); renderOffice();
-      gp.classList.remove("joy");
-      void gp.offsetWidth;
-      gp.classList.add("joy");
-      clearTimeout(t);
-      t = setTimeout(function () { gp.classList.remove("joy"); }, 1400);
+      gp.classList.remove("joy"); void gp.offsetWidth; gp.classList.add("joy");
+      clearTimeout(t); t = setTimeout(function () { gp.classList.remove("joy"); }, 1400);
     });
   })();
-
-  /* 협업 패널의 ‘현재 요약 프롬프트 복사’ */
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-gpt-prompt]")) copyText(summaryPrompt(), "ChatGPT에 붙여넣으면 돼요");
   });
@@ -1357,7 +1333,7 @@ footer b{color:var(--muted); font-weight:600}
     return "";
   }
   $("#waitingList").innerHTML = D.jobs.waiting.map(function (w) {
-    return '<div class="job"><div><div class="co">' + esc(w.company) + '</div>' +
+    return '<div class="job"><div><div class="co">' + esc(w.company) + "</div>" +
       '<div class="ro">' + esc(w.role) + '</div><div class="me">' + esc(w.note) + "</div></div>" +
       '<div class="due" data-tone="calm"><div class="dd" style="font-size:12.5px">' + esc(md(w.date)) + '</div><div class="dp">지원</div></div></div>';
   }).join("");
@@ -1371,6 +1347,10 @@ footer b{color:var(--muted); font-weight:600}
     return '<div class="job"><div><div class="co">' + esc(o.company) + "</div>" +
       '<div class="ro">' + esc(o.what) + '</div><div class="me">' + esc(o.where) + " · " + esc(o.note) + "</div></div>" +
       '<div class="due" data-tone="' + tone(n) + '"><div class="dd">' + (n === null ? "—" : ddayText(n)) + '</div><div class="dp">' + esc(md(o.due)) + "</div></div></div>";
+  }).join("");
+
+  $("#docsLinks").innerHTML = (D.jobs.docs.links || []).map(function (l, i) {
+    return '<a class="' + (i === 0 ? "" : "ghost") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>";
   }).join("");
 
   $("#docsTitle").textContent = D.jobs.docs.title;
@@ -1388,6 +1368,12 @@ footer b{color:var(--muted); font-weight:600}
       '</div><div class="hint" style="margin-top:4px; line-height:1.5">' + esc(t.desc) + "</div></div>";
   }).join("");
 
+  function fitPrompt(p, url) {
+    var n = dd(p.due);
+    var due = p.due ? " · 마감 " + md(p.due) + (n === null ? "" : " " + ddayText(n)) : "";
+    return (p.company + " - " + p.role + " 공고" + (url ? "(" + url + ")" : "") + due +
+      "에 맞춰 내 경력 기준 맞춤 이력서·포트폴리오 포인트 정리해줘");
+  }
   function jobStatus(id) { return (g("jobStatus", {}) || {})[id] || ""; }
   function jobMemo(id) { return (g("jobMemo", {}) || {})[id] || ""; }
   function jobKey(p, i) { return (p.company + "|" + p.role + "|" + i).replace(/\s+/g, " "); }
@@ -1426,7 +1412,7 @@ footer b{color:var(--muted); font-weight:600}
       var p = r.p, key = jobKey(p, r.i), url = jobUrl(p);
       var expired = r.n !== null && r.n < 0;
       var st = jobStatus(key);
-      var stTone = st === "지원함" ? "ok" : st === "관심" ? "accent" : st === "패스" ? "calm" : "calm";
+      var stTone = st === "지원함" ? "ok" : st === "관심" ? "accent" : "calm";
       return '<div class="job' + (expired ? " expired" : "") + '">' +
         '<div><div class="co">' + esc(p.company) + (p.star ? '<span class="star">★</span>' : "") +
         (st ? ' <span class="pill" data-tone="' + stTone + '" style="font-size:10px; padding:2px 6px">' + esc(st) + "</span>" : "") + "</div>" +
@@ -1440,6 +1426,7 @@ footer b{color:var(--muted); font-weight:600}
         "</select>" +
         '<input class="jmemo" data-jid="' + esc(key) + '" placeholder="메모 (마감일·연봉·담당자)" value="' + esc(jobMemo(key)) + '">' +
         (url ? '<a class="link" href="' + esc(url) + '" target="_blank" rel="noopener">공고 열기</a>' : '<span class="link" style="opacity:.55; background:none; border-color:var(--line); color:var(--muted)">' + esc(p.src || "링크 없음") + "</span>") +
+        '<button class="link copy" data-copy="' + esc(fitPrompt(p, url)) + '">맞춤 서류 프롬프트 복사</button>' +
         "</div></div>";
     }).join("");
     $$("#jobList .jstat").forEach(function (s) {
@@ -1466,11 +1453,10 @@ footer b{color:var(--muted); font-weight:600}
     return '<div><div class="l">' + esc(c.k) + '</div><div class="v">' + esc(c.v) + "</div></div>";
   }).join("");
 
-  var REGIONS = ["all", "서울", "김포", "고양", "성남", "기타 경기", "인천"];
+  var REGIONS = ["all", "서울", "김포", "고양", "성남", "기타 경기"];
   function regionOf(h) {
     if (h.region === "서울") return "서울";
     if (["김포", "고양", "성남"].indexOf(h.region) >= 0) return h.region;
-    if (h.region === "인천") return "인천";
     return "기타 경기";
   }
   function regionBadge(h) {
@@ -1541,19 +1527,15 @@ footer b{color:var(--muted); font-weight:600}
   renderHouseFilters();
   renderHouse();
 
-  $("#houseGlance").innerHTML = D.housing.monthGlance.map(function (g2) {
-    return '<li><span class="g">' + esc(md(g2.date)) + "</span><span>" + esc(g2.label) + "</span></li>";
-  }).join("");
-
   /* ---------- english ---------- */
   $("#enLevel").innerHTML = [
     { l: "시험", v: D.english.level.exam },
     { l: "진행 속도", v: D.english.level.pace },
-    { l: "루틴", v: D.english.level.routine },
-    { l: "다음 통화", v: D.english.level.next },
-    { l: "구성", v: D.english.level.focus },
-    { l: "통화 후", v: D.english.level.after }
-  ].map(function (x) { return '<div><div class="l">' + esc(x.l) + '</div><div class="v">' + esc(x.v) + "</div></div>"; }).join("");
+    { l: "오늘 회차", v: D.english.level.next },
+    { l: "구성", v: D.english.level.focus }
+  ].filter(function (x) { return x.v; }).map(function (x) {
+    return '<div><div class="l">' + esc(x.l) + '</div><div class="v">' + esc(x.v) + "</div></div>";
+  }).join("");
 
   (function () {
     var done = D.english.sessions.filter(function (s) { return s.status === "완료"; }).length;
@@ -1586,7 +1568,7 @@ footer b{color:var(--muted); font-weight:600}
     });
     if (!list.length) { $("#enList").innerHTML = '<div class="note-strip"><div>찾는 표현이 없어요.</div></div>'; return; }
     $("#enList").innerHTML = list.map(function (s) {
-      var mini = !s.good.length && !s.idioms.length;
+      var mini = !(s.good || []).length && !(s.idioms || []).length;
       if (mini) {
         return '<div class="sess mini"><div class="hd"><div><div class="no">' + s.n + "회차<small>" + korDate(s.date) + "</small></div>" +
           '<div class="tp">' + esc(s.topic) + "</div></div>" +
@@ -1609,15 +1591,13 @@ footer b{color:var(--muted); font-weight:600}
   function renderReview(q) {
     var cards = [];
     D.english.sessions.forEach(function (s) {
-      (s.idioms || []).forEach(function (i) {
-        cards.push({ expr: i.expr, meaning: i.meaning, n: s.n, date: s.date });
-      });
+      (s.idioms || []).forEach(function (i) { cards.push({ expr: i.expr, meaning: i.meaning, n: s.n, date: s.date }); });
     });
     cards = cards.filter(function (c) { return matchQ((c.expr + " " + c.meaning).toLowerCase(), q); });
     if (enN !== "all") cards = cards.filter(function (c) { return String(c.n) === enN; });
     if (!cards.length) { $("#enList").innerHTML = '<div class="note-strip"><div>찾는 숙어가 없어요.</div></div>'; return; }
     var known = g("known", {}) || {};
-    $("#enList").innerHTML = '<div class="review">' + cards.map(function (c, i) {
+    $("#enList").innerHTML = '<div class="review">' + cards.map(function (c) {
       var k = c.expr, isK = !!known[k];
       return '<div class="rcard' + (isK ? " known" : "") + '" data-k="' + esc(k) + '">' +
         '<div class="e">' + esc(c.expr) + "</div>" +
@@ -1628,8 +1608,7 @@ footer b{color:var(--muted); font-weight:600}
     $$("#enList .rcard").forEach(function (c) {
       c.addEventListener("click", function (e) {
         if (e.target.closest(".kn")) {
-          var kn = g("known", {}) || {};
-          var key = c.dataset.k;
+          var kn = g("known", {}) || {}, key = c.dataset.k;
           if (kn[key]) delete kn[key]; else kn[key] = 1;
           set("known", kn);
           c.classList.toggle("known");
@@ -1651,28 +1630,28 @@ footer b{color:var(--muted); font-weight:600}
   renderEnChips();
   renderEn();
 
-  /* ---------- creator ---------- */
-  $("#platList").innerHTML = D.creator.platforms.map(function (p) {
-    return '<div class="plat-row"><div><div class="pn">' + esc(p.name) + '</div><div class="pa">' + esc(p.account) + "</div></div>" +
-      '<div class="pl">' + esc(p.method) + " · " + esc(p.limit) + "</div>" +
-      '<div class="ps"><span class="pill" data-tone="' + esc(p.tone) + '">' + esc(p.status) + "</span></div></div>";
-  }).join("");
-
+  /* ---------- creator (체험단) ---------- */
   (function () {
-    var t = D.creator.trial;
+    var t = D.creator.trial, picks = t.picks || [];
+    $("#trialCount").textContent = picks.length ? picks.length + "건" : "준비 중";
+    $("#trialPicks").innerHTML = picks.length
+      ? '<div class="b-items">' + picks.map(function (p, i) {
+          return '<div class="b-item"><span class="lead">' + (i + 1) + "</span><div><div class=\"tt\">" + esc(p.title || p.name) + "</div>" +
+            '<div class="ss">' + esc([p.brand, p.benefit, p.area].filter(Boolean).join(" · ")) + "</div>" +
+            (p.note ? '<div class="mm">' + esc(p.note) + "</div>" : "") + "</div>" +
+            '<div class="rt"><span class="pill" data-tone="accent">' + esc(p.platform || "체험단") + "</span>" +
+            (p.url ? '<a class="lnk" href="' + esc(p.url) + '" target="_blank" rel="noopener">공고 열기</a>' : "") + "</div></div>";
+        }).join("") + "</div>"
+      : '<div class="box-empty"><span>·</span><span>' + esc(t.empty || "오늘 추천은 아직 준비 중이에요.") + "</span></div>";
+
     var picked = g("interests", []) || [];
     $("#trialCard").innerHTML =
       (t.blocked ? '<div class="blocker" style="margin-bottom:14px"><div><b>관심분야가 아직 없어요</b>' + esc(t.blockedNote) + "</div></div>" : "") +
-      '<div class="eyebrow">규칙</div><p style="font-size:13px; margin:2px 0 12px">' + esc(t.rule) + " · 신청은 제가 후보를 올리고 승인만 받는 방식</p>" +
       '<div class="eyebrow">관심분야 (여러 개 골라 두면 후보를 맞춰 올려요)</div>' +
       '<div class="chips" id="intChips" style="margin-top:6px">' + t.categories.map(function (c) {
         return '<button class="chip" aria-pressed="' + (picked.indexOf(c) >= 0) + '" data-int="' + esc(c) + '">' + esc(c) + "</button>";
       }).join("") + "</div>" +
-      '<p class="hint" style="margin-top:8px">여기서 고른 건 이 브라우저에만 저장돼요. 확정하려면 채팅으로 “관심분야는 ○○”이라고 알려 주세요.</p>' +
-      '<hr class="rule" style="margin:16px 0">' +
-      '<div class="eyebrow">최근 기록</div><ul class="glance" style="margin-top:4px">' + t.history.map(function (h) {
-        return '<li><span class="g">' + esc(h.date) + "</span><span>" + esc(h.label) + "</span></li>";
-      }).join("") + "</ul>";
+      '<p class="hint" style="margin-top:8px">여기서 고른 건 이 브라우저에만 저장돼요. 확정하려면 채팅으로 “관심분야는 ○○”이라고 알려 주세요.</p>';
     $$("#intChips .chip").forEach(function (b) {
       b.addEventListener("click", function () {
         var arr = g("interests", []) || [];
@@ -1684,130 +1663,9 @@ footer b{color:var(--muted); font-weight:600}
     });
   })();
 
-  (function () {
-    var s2 = D.creator.snap;
-    var pct = Math.round(s2.done / s2.total * 100);
-    $("#snapSlots").textContent = s2.slots;
-    $("#snapCard").innerHTML =
-      '<div class="ring"><div class="donut" style="--p:' + pct + '"><i class="num">' + s2.done + "/" + s2.total + "</i></div>" +
-      "<div><div style=\"font-size:13.5px; font-weight:600\">" + esc(s2.next) + "</div>" +
-      '<p class="hint" style="margin-top:4px">사진 1장 + 복붙용 문구·해시태그를 회차마다 보내 드려요. 상품 태그는 직접.</p>' +
-      '<p class="hint" style="margin-top:4px">지그재그 에픽에도 같은 룩북을 함께 올려요.</p></div></div>' +
-      '<div class="queue">' + s2.queue.map(function (q) {
-        var done = q.status === "발송";
-        return '<div class="q-row' + (done ? " done" : "") + '"><div class="qn">' + pad(q.n) + "</div>" +
-          '<div class="qc">' + esc(q.coord) + (q.copy ? ' · <i style="color:var(--muted)">' + esc(q.copy) + "</i>" : "") + "</div>" +
-          '<div><span class="pill" data-tone="' + (done ? "ok" : q.status === "다음" ? "accent" : "calm") + '">' + esc(q.when || q.status) + "</span></div></div>";
-      }).join("") + "</div>";
-  })();
-
-  (function () {
-    var b = D.creator.blog;
-    var steps = g("blogSteps", {}) || {};
-    $("#blogNext").textContent = "다음 " + b.next + " · " + b.volume;
-    $("#blogCard").innerHTML =
-      '<p class="hint" style="margin-bottom:6px">' + esc(b.when) + " · 1편당 " + esc(b.volume) + ". 네 단계로 나눠서 진행해요.</p>" +
-      '<div class="steps">' + b.steps.map(function (s3) {
-        var on = !!steps[s3.n];
-        return '<div class="step' + (on ? " done" : "") + '"><div class="sn">' + (on ? "✓" : s3.n) + "</div>" +
-          '<div><div class="st">' + esc(s3.title) + '</div><div class="sd">' + esc(s3.desc) + "</div></div>" +
-          '<button class="check" aria-pressed="' + on + '" data-step="' + s3.n + '" aria-label="' + esc(s3.title) + ' 완료">✓</button></div>';
-      }).join("") + "</div>";
-    $$("#blogCard .check").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var m = g("blogSteps", {}) || {};
-        var k = btn.dataset.step;
-        if (m[k]) delete m[k]; else m[k] = 1;
-        set("blogSteps", m);
-        $$("#blogCard .step").forEach(function (row, i) {
-          var n = String(b.steps[i].n);
-          row.classList.toggle("done", !!m[n]);
-          row.querySelector(".sn").textContent = m[n] ? "✓" : b.steps[i].n;
-        });
-        btn.setAttribute("aria-pressed", String(!!m[k]));
-      });
-    });
-  })();
-
-  /* ---------- calendar ---------- */
-  function renderCal() {
-    var parts = D.calendar.month.split("-");
-    var y = +parts[0], mo = +parts[1] - 1;
-    var first = new Date(y, mo, 1);
-    var days = new Date(y, mo + 1, 0).getDate();
-    var lead = first.getDay();
-    var byDay = {};
-    D.calendar.events.forEach(function (e) {
-      (byDay[e.date] = byDay[e.date] || []).push(e);
-    });
-    var html = ["일", "월", "화", "수", "목", "금", "토"].map(function (d) { return '<div class="dow">' + d + "</div>"; }).join("");
-    for (var i = 0; i < lead; i++) html += '<div class="cal-day empty"></div>';
-    for (var d2 = 1; d2 <= days; d2++) {
-      var iso = y + "-" + pad(mo + 1) + "-" + pad(d2);
-      var evs = byDay[iso] || [];
-      var kinds = [];
-      evs.forEach(function (e) { if (kinds.indexOf(e.kind) < 0 && kinds.length < 3) kinds.push(e.kind); });
-      html += '<button class="cal-day' + (evs.length ? " has" : "") + (iso === ISODAY ? " today" : "") +
-        (iso === (g("calDay", ISODAY)) ? " sel" : "") + '" data-d="' + iso + '">' +
-        "<span>" + d2 + "</span><span class=\"dots\">" +
-        kinds.map(function (k) { return '<i data-k="' + k + '"></i>'; }).join("") + "</span></button>";
-    }
-    $("#calGrid").innerHTML = html;
-    $$("#calGrid .cal-day[data-d]").forEach(function (b) {
-      b.addEventListener("click", function () { set("calDay", b.dataset.d); renderCal(); });
-    });
-    var sel = g("calDay", ISODAY);
-    $("#calTitle").textContent = y + "년 " + (mo + 1) + "월";
-    $("#calSelTitle").textContent = korDate(sel) + (sel === ISODAY ? " · 오늘" : "");
-    var list = byDay[sel] || [];
-    $("#calEvents").innerHTML = list.length ? list.map(function (e) {
-      return '<div class="ce"><i data-k="' + esc(e.kind) + '"></i><span>' + esc(e.label) + "</span></div>";
-    }).join("") : '<p class="hint">이 날은 등록된 일정이 없어요.</p>';
-  }
-  renderCal();
-
-  /* ---------- todos ---------- */
-  function renderTodos() {
-    var done = g("todo", {}) || {};
-    var groups = { "오늘": [], "이번 주": [], "그 뒤": [], "날짜 없음": [] };
-    D.todos.forEach(function (t) {
-      var n = dd(t.due);
-      var bucket = n === null ? "날짜 없음" : n <= 0 ? "오늘" : n <= 7 ? "이번 주" : "그 뒤";
-      groups[bucket].push(t);
-    });
-    var total = D.todos.length, cnt = D.todos.filter(function (t) { return done[t.id]; }).length;
-    $("#todoCount").textContent = cnt + "/" + total + " 완료";
-    var html = "";
-    Object.keys(groups).forEach(function (k) {
-      if (!groups[k].length) return;
-      html += '<div class="todo-sec"><div class="tt">' + k + "</div>";
-      html += groups[k].map(function (t) {
-        var n = dd(t.due);
-        var isDone = !!done[t.id];
-        return '<div class="todo' + (isDone ? " done" : "") + '">' +
-          '<button class="cb" aria-pressed="' + isDone + '" data-todo="' + esc(t.id) + '" aria-label="완료 표시">✓</button>' +
-          '<div><div class="ti">' + esc(t.title) + '</div><div class="tn">' + esc(t.note) + "</div></div>" +
-          '<div class="tg">' + (t.due ? '<span class="pill" data-tone="' + (n !== null && n < 0 ? "calm" : tone(n)) + '">' + esc(md(t.due)) + " · " + ddayText(n) + "</span>" : "") +
-          '<span class="pill">' + esc(t.cat) + "</span></div></div>";
-      }).join("");
-      html += "</div>";
-    });
-    $("#todoCard").innerHTML = html;
-    $$("#todoCard .cb").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var m = g("todo", {}) || {};
-        var k = b.dataset.todo;
-        if (m[k]) delete m[k]; else m[k] = 1;
-        set("todo", m);
-        renderTodos();
-      });
-    });
-  }
-  renderTodos();
-
   /* ---------- boot ---------- */
   renderOffice();
-  goTab((location.hash || "").replace("#", "") || g("tab", "overview"), true);
+  goTab((location.hash || "").replace("#", "") || g("tab", "today"), true);
 })();
 </script>
 </body>
