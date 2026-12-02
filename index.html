@@ -383,7 +383,7 @@ html[data-theme="dark"] .report-spot{border-color:rgba(255,255,255,.3)}
 /* ---------- 오늘의 박스 ---------- */
 #headline{margin-top:24px}
 #scheduleGrid{display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(20px,3vw,44px); margin-top:26px}
-#scheduleGrid .box{grid-template-columns:1fr; gap:0; padding:20px 0 22px}
+#scheduleGrid .box{grid-template-columns:1fr; gap:0; padding:20px 0 22px; align-content:start}
 #scheduleGrid .box-rail{margin-bottom:12px}
 #todayBoxes{display:grid; gap:0; margin-top:26px}
 .box{
@@ -676,14 +676,19 @@ footer b{color:var(--muted); font-weight:600}
 @media(max-width:760px){
   body{font-size:14px; padding-bottom:calc(56px + env(safe-area-inset-bottom))}
   .wrap{padding:0 16px}
-  .top-inner{padding:12px 0 10px; grid-template-columns:1fr auto; gap:12px}
-  .brand-name{font-size:16px}
-  .brand-sub{font-size:9px; letter-spacing:.14em}
-  .brand-meta{display:none}
-  .txt-btn{padding:6px 8px; font-size:9px}
+  .top-inner{padding:12px 0 10px; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px}
+  .brand{gap:8px; min-width:0}
+  .brand-mark{width:22px; height:22px; font-size:11px}
+  .brand-line{gap:5px; min-width:0; overflow:hidden}
+  .brand-name{font-size:14px}
+  .brand-slash{font-size:10px}
+  .brand-sub{font-size:8.5px; letter-spacing:.1em; white-space:nowrap}
+  .brand-meta{display:block; grid-column:1/-1}
+  .brand-meta #stamp{font-size:8px; letter-spacing:.1em}
+  .txt-btn{padding:5px 6px; font-size:8px; letter-spacing:.08em}
   .dday{padding:8px 14px 8px 0; margin-right:14px; gap:7px; font-size:12px}
-  .tabs{margin:0 -16px; padding:0 16px}
-  .tab{padding:9px 12px; font-size:11.5px; gap:5px}
+  .tabs{margin:0 -16px; padding:0 16px; flex-wrap:wrap; overflow:visible}
+  .tab{padding:8px 10px; font-size:11px; gap:4px}
   .tab .no{font-size:8px}
   main{padding:0 0 40px}
   .masthead h1{font-size:clamp(26px,7vw,34px)}
