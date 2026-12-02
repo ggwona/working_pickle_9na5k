@@ -676,15 +676,16 @@ footer b{color:var(--muted); font-weight:600}
 @media(max-width:760px){
   body{font-size:14px; padding-bottom:calc(56px + env(safe-area-inset-bottom))}
   .wrap{padding:0 16px}
-  .top-inner{padding:12px 0 10px; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px}
-  .brand{gap:8px; min-width:0}
+  .top-inner{padding:10px 0 9px; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; gap:3px 10px}
+  .brand{gap:8px; min-width:0; grid-column:1; grid-row:1}
   .brand-mark{width:22px; height:22px; font-size:11px}
   .brand-line{gap:5px; min-width:0; overflow:hidden}
   .brand-name{font-size:14px}
   .brand-slash{font-size:10px}
   .brand-sub{font-size:8.5px; letter-spacing:.1em; white-space:nowrap}
-  .brand-meta{display:block; grid-column:1/-1}
+  .brand-meta{display:block; grid-column:1; grid-row:2}
   .brand-meta #stamp{font-size:8px; letter-spacing:.1em}
+  .top-actions{grid-column:2; grid-row:2; align-self:center}
   .txt-btn{padding:5px 6px; font-size:8px; letter-spacing:.08em}
   .dday{padding:8px 14px 8px 0; margin-right:14px; gap:7px; font-size:12px}
   .tabs{margin:0 -16px; padding:0 16px; flex-wrap:wrap; overflow:visible}
