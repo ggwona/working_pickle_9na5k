@@ -32,7 +32,7 @@
   --warn:#57564F; --warn-soft:#EFEFEF;
   --ok:#12793C; --ok-soft:#E8F0E9; --ok-ink:#FFFFFF;
   --calm:#6E6D6A; --calm-soft:#F5F5F5;
-  --stage:#FFFFFF;
+  --stage:#FFFFFF; --plate:#FFFFFF;
   --sans:"Helvetica Neue",Helvetica,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --fs-display:clamp(24px,3.4vw,40px);
@@ -49,7 +49,7 @@ html[data-theme="dark"]{
   --warn:#B9B6AE; --warn-soft:#1A1A18;
   --ok:#74CF93; --ok-soft:#101F15; --ok-ink:#0A0A0A;
   --calm:#9C9A94; --calm-soft:#161615;
-  --stage:#121212;
+  --stage:#121212; --plate:#E7E1D7;
 }
 
 *,*::before,*::after{box-sizing:border-box; border-radius:0}
@@ -208,7 +208,7 @@ h3{font-size:clamp(17px,1.7vw,21px); letter-spacing:-.035em}
 @keyframes live{0%,60%{opacity:1}61%,100%{opacity:.2}}
 .office-body{padding:18px 0 0}
 .office-frame{display:grid; grid-template-columns:minmax(0,1fr) 112px; align-items:stretch; border:0; background:var(--stage); max-width:892px; margin:0 auto}
-.stage{position:relative; background:var(--stage); overflow:hidden; aspect-ratio:1071/1070}
+.stage{position:relative; background:var(--plate); overflow:hidden; aspect-ratio:1071/1070}
 .stage-img{display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply}
 /* 비서 버튼 — 웹은 오른쪽 세로 6개, 모바일은 아이소메트리 아래 가로 6개 */
 .office-keys{display:grid; grid-template-rows:repeat(6,1fr); border-left:1px solid var(--line)}
@@ -216,48 +216,54 @@ h3{font-size:clamp(17px,1.7vw,21px); letter-spacing:-.035em}
 .office-keys button:first-child{border-top:0}
 .office-keys button:hover{background:var(--surface-2)}
 .office-keys button[aria-pressed="true"]{background:var(--fill); color:var(--fill-ink)}
-.office-keys .kk{font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; opacity:.55}
-.office-keys .kn{font-size:11.5px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
+.office-keys .kk{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; opacity:.7}
+.office-keys .kn{font-size:12.5px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
 .office-keys .kd{width:7px; height:7px; margin:0 auto; background:var(--muted-2)}
 .office-keys button[aria-pressed="true"] .kd{background:var(--bg)}
 /* 인라인 로그 박스 */
 .office-log{max-width:892px; margin:0 auto; border:0; border-top:1.5px solid var(--rule); padding:0 16px 14px; background:none}
 .office-log-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:13px 0 9px; border-bottom:1.5px solid var(--rule)}
 .office-log-head .lwho{display:flex; align-items:baseline; gap:9px; min-width:0; flex-wrap:wrap}
-.office-log-head .lno{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:var(--muted-2)}
-.office-log-head .lnm{font-size:15px; font-weight:700; letter-spacing:-.03em}
-.office-log-head .lst{font-family:var(--mono); font-size:9px; letter-spacing:.1em; padding:3px 7px; border:1px solid currentColor; color:var(--ok); white-space:nowrap}
+.office-log-head .lno{font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--muted)}
+.office-log-head .lnm{font-size:16px; font-weight:700; letter-spacing:-.03em}
+.office-log-head .lst{font-family:var(--mono); font-size:10px; font-weight:600; letter-spacing:.06em; padding:4px 8px; border:1px solid currentColor; color:var(--ok); white-space:nowrap}
 .office-log-head .lst[data-tone="run"]{color:var(--hot)}
 .office-log-head .lst[data-tone="wait"]{color:var(--muted)}
-.office-log-head .lup{font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--muted-2); white-space:nowrap}
-.office-log-cur{display:grid; grid-template-columns:78px minmax(0,1fr); gap:12px; padding:11px 0; border-bottom:1px solid var(--line)}
-.office-log-cur .lk{font-family:var(--mono); font-size:9px; letter-spacing:.12em; color:var(--muted-2); text-transform:uppercase; padding-top:2px}
-.office-log-cur .lv{font-size:13px; font-weight:600; letter-spacing:-.01em; line-height:1.5}
-.office-log-rows .lrow{display:grid; grid-template-columns:56px minmax(160px,250px) 62px minmax(0,1fr); gap:14px; padding:8px 0; border-bottom:1px solid var(--line); font-size:11.5px; align-items:start}
-.office-log-rows .lt{font-family:var(--mono); font-size:10px; letter-spacing:.04em; color:var(--muted-2)}
-.office-log-rows .ltask{font-weight:600; color:var(--ink-2)}
-.office-log-rows .lstate{font-family:var(--mono); font-size:9px; letter-spacing:.06em; color:var(--muted); text-transform:uppercase}
+.office-log-head .lup{font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--muted); white-space:nowrap}
+.office-log-cur{display:grid; grid-template-columns:86px minmax(0,1fr); gap:14px; padding:13px 0; border-bottom:1px solid var(--line)}
+.office-log-cur .lk{font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; padding-top:3px}
+.office-log-cur .lv{font-size:14px; font-weight:600; letter-spacing:-.01em; line-height:1.55; color:var(--ink)}
+.office-log-rows .lrow{display:grid; grid-template-columns:60px minmax(150px,240px) 68px minmax(0,1fr); gap:16px; padding:11px 0; border-bottom:1px solid var(--line); font-size:13px; line-height:1.6; align-items:start}
+.office-log-rows .lt{font-family:var(--mono); font-size:11px; letter-spacing:.04em; color:var(--muted)}
+.office-log-rows .ltask{font-size:13px; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
+.office-log-rows .lstate{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--muted); text-transform:uppercase}
 .office-log-rows .lstate[data-s="완료"]{color:var(--ok)}
 .office-log-rows .lstate[data-s="진행 중"]{color:var(--hot)}
-.office-log-rows .lmsg{color:var(--muted); line-height:1.55}
+.office-log-rows .lmsg{font-size:12.5px; color:var(--ink-2); line-height:1.6}
 .office-log-foot{display:flex; flex-wrap:wrap; gap:8px; padding-top:12px}
-.office-log-foot button{font-family:var(--mono); font-size:9px; letter-spacing:.1em; padding:7px 10px; border:1px solid var(--line-2); color:var(--ink-2); text-transform:uppercase; background:none}
+.office-log-foot button{font-family:var(--mono); font-size:10px; letter-spacing:.08em; padding:9px 12px; border:1px solid var(--line-2); color:var(--ink-2); text-transform:uppercase; background:none}
 .office-log-foot button:hover{border-color:var(--fill); background:var(--fill); color:var(--fill-ink)}
 .office-log-foot button.primary{background:var(--fill); color:var(--fill-ink); border-color:var(--fill)}
-.office-log-foot .lhint{margin-left:auto; align-self:center; font-family:var(--mono); font-size:8.5px; letter-spacing:.08em; color:var(--muted-2)}
+.office-log-foot .lhint{margin-left:auto; align-self:center; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:var(--muted)}
 .cv-bubble{
   position:absolute; z-index:9; left:50%; top:20%; transform:translate(-50%,-100%);
-  display:none; width:max-content; max-width:min(250px,72%); padding:7px 9px 8px;
-  border:1px solid var(--fill); background:var(--bg); color:var(--ink); text-align:left;
-  font-size:11px; line-height:1.5; cursor:pointer; pointer-events:auto;
+  display:none; width:max-content; max-width:min(310px,80%); padding:10px 13px 11px;
+  border:2px solid var(--fill); background:var(--surface); color:var(--ink); text-align:left;
+  font-size:13px; font-weight:500; line-height:1.52; letter-spacing:-.015em;
+  cursor:pointer; pointer-events:auto;
+  box-shadow:0 12px 28px rgba(10,10,10,.22), 0 2px 6px rgba(10,10,10,.12);
 }
 .cv-bubble.on{display:block; animation:bubble-in .28s cubic-bezier(.2,1.15,.4,1)}
-.cv-bubble::after{content:""; position:absolute; left:50%; top:100%; width:1px; height:11px; background:var(--fill); transform:translateX(-50%)}
+.cv-bubble::after{content:""; position:absolute; left:50%; bottom:-8px; width:14px; height:14px; transform:translateX(-50%) rotate(45deg); background:var(--surface); border-right:2px solid var(--fill); border-bottom:2px solid var(--fill)}
 .cv-bubble .bt{display:block}
-.cv-bubble .ba{display:block; margin-top:5px; font-family:var(--mono); font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--hot)}
-.cv-bubble:hover .ba{text-decoration:underline}
+.cv-bubble .bt b{display:inline-block; margin-right:6px; padding:1px 5px 2px; background:var(--fill); color:var(--fill-ink); font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.14em; vertical-align:1px}
+.cv-bubble .ba{display:block; margin-top:8px; padding-top:7px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--fill)}
+.cv-bubble:hover .ba{text-decoration:underline; text-underline-offset:3px}
 @keyframes bubble-in{0%{opacity:0; transform:translate(-50%,-92%)}100%{opacity:1; transform:translate(-50%,-100%)}}
-html[data-theme="dark"] .stage-img{mix-blend-mode:screen; filter:grayscale(1) invert(1) brightness(2.35) contrast(1.1)}
+/* 다크 모드에서도 일러스트를 반전하지 않는다 — 원래 색 그대로, 따뜻한 종이 판 위에 얹어
+   어두운 바탕과 부딪히지 않게 한다(#C94B42 코랄·초록 클로버 색 유지) */
+html[data-theme="dark"] .stage{border:1px solid var(--line); box-shadow:0 16px 44px rgba(0,0,0,.55)}
+html[data-theme="dark"] .stage-img{mix-blend-mode:multiply; filter:brightness(.99) saturate(.97)}
 /* 클로버 뿡빵이 + 모니터 화면 애니메이션 */
 /* ---------- 비서실: 네 명 분업 + 사장님 자리 보고 ---------- */
 .cast{position:absolute; inset:0; z-index:3; pointer-events:none}
@@ -267,7 +273,7 @@ html[data-theme="dark"] .stage-img{mix-blend-mode:screen; filter:grayscale(1) in
 }
 .report-spot.on{border:1px solid rgba(14,168,43,.5); animation:spot-pulse 1.15s ease-out infinite}
 @keyframes spot-pulse{0%{opacity:.9; transform:translate(-50%,-50%) scale(.94)}100%{opacity:0; transform:translate(-50%,-50%) scale(1.18)}}
-html[data-theme="dark"] .report-spot{border-color:rgba(255,255,255,.3)}
+html[data-theme="dark"] .report-spot{border-color:rgba(28,28,28,.28)}
 .cv-anchor{
   position:absolute; transform:translate(-50%,-50%); pointer-events:none;
   transition:left 1.6s cubic-bezier(.45,0,.55,1), top 1.6s cubic-bezier(.45,0,.55,1), width .9s ease;
@@ -283,8 +289,9 @@ html[data-theme="dark"] .report-spot{border-color:rgba(255,255,255,.3)}
 .cv-spark{opacity:0; transform-box:fill-box; transform-origin:center}
 .cv-tag{
   position:absolute; left:50%; top:101%; transform:translateX(-50%);
-  font-family:var(--mono); font-size:8px; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--fill-ink); background:var(--fill); padding:2px 5px; white-space:nowrap;
+  font-family:var(--sans); font-size:10.5px; font-weight:700; letter-spacing:-.01em;
+  color:var(--fill-ink); background:var(--fill); padding:3px 7px 4px; white-space:nowrap;
+  border:1.5px solid rgba(255,255,255,.55); box-shadow:0 3px 10px rgba(10,10,10,.28);
   opacity:0; transition:opacity .16s; pointer-events:none;
 }
 @keyframes cv-float{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-6%) rotate(1.6deg)}}
@@ -725,7 +732,7 @@ footer b{color:var(--muted); font-weight:600}
   .office-log{padding:0 12px 12px}
   .office-log-head{flex-wrap:wrap; gap:6px}
   .office-log-head .lup{margin-left:auto}
-  .office-log-rows .lrow{grid-template-columns:46px minmax(0,1fr) auto; row-gap:3px; gap:8px}
+  .office-log-rows .lrow{grid-template-columns:52px minmax(0,1fr) auto; row-gap:5px; gap:10px}
   .office-log-rows .lmsg{grid-column:1/-1}
   .office-log-foot .lhint{display:none}
   .news-item{grid-template-columns:26px minmax(0,1fr)}
@@ -1450,13 +1457,17 @@ footer b{color:var(--muted); font-weight:600}
     b.setAttribute("data-jump", br.jump || "");
     b.innerHTML = '<span class="bt"><b>이슈</b>' + (br.line ? " · " + esc(br.line) : "") + "</span>" +
       '<span class="ba">' + esc(tabLabel(br.jump)) + " →</span>";
-    if (at) {
-      b.style.left = at.l + "%";
-      b.style.top = Math.max(6, at.t - at.w * 0.55 - 2.4) + "%";
-    }
+    if (at) b.style.top = Math.max(6, at.t - at.w * 0.55 - 1.8) + "%";
     b.classList.remove("on");
     void b.offsetWidth;
     b.classList.add("on");
+    /* 무대 밖으로 잘리지 않게 — 폭을 잰 뒤 말풍선 가운데를 안쪽으로 당긴다 (좁은 화면) */
+    if (at) {
+      var sw = (b.parentElement || {}).clientWidth || 0, half = (b.offsetWidth || 0) / 2;
+      if (sw && half * 2 + 8 > sw) b.style.left = "50%";
+      else if (sw) b.style.left = (Math.min(sw - half - 4, Math.max(half + 4, sw * at.l / 100)) / sw * 100) + "%";
+      else b.style.left = at.l + "%";
+    }
   }
   function bubbleClick() {
     var b = $("#officeBubble");
