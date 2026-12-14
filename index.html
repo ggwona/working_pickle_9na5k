@@ -49,7 +49,7 @@ html[data-theme="dark"]{
   --warn:#B9B6AE; --warn-soft:#1A1A18;
   --ok:#74CF93; --ok-soft:#101F15; --ok-ink:#0A0A0A;
   --calm:#9C9A94; --calm-soft:#161615;
-  --stage:#121212; --plate:#E7E1D7;
+  --stage:#121212; --plate:#E2DBD0;
 }
 
 *,*::before,*::after{box-sizing:border-box; border-radius:0}
@@ -250,6 +250,7 @@ h3{font-size:clamp(17px,1.7vw,21px); letter-spacing:-.035em}
   display:none; width:max-content; max-width:min(310px,80%); padding:10px 13px 11px;
   border:2px solid var(--fill); background:var(--surface); color:var(--ink); text-align:left;
   font-size:13px; font-weight:500; line-height:1.52; letter-spacing:-.015em;
+  word-break:keep-all; overflow-wrap:break-word;
   cursor:pointer; pointer-events:auto;
   box-shadow:0 12px 28px rgba(10,10,10,.22), 0 2px 6px rgba(10,10,10,.12);
 }
@@ -262,7 +263,7 @@ h3{font-size:clamp(17px,1.7vw,21px); letter-spacing:-.035em}
 @keyframes bubble-in{0%{opacity:0; transform:translate(-50%,-92%)}100%{opacity:1; transform:translate(-50%,-100%)}}
 /* 다크 모드에서도 일러스트를 반전하지 않는다 — 원래 색 그대로, 따뜻한 종이 판 위에 얹어
    어두운 바탕과 부딪히지 않게 한다(#C94B42 코랄·초록 클로버 색 유지) */
-html[data-theme="dark"] .stage{border:1px solid var(--line); box-shadow:0 16px 44px rgba(0,0,0,.55)}
+html[data-theme="dark"] .stage{border:1px solid var(--line)}
 html[data-theme="dark"] .stage-img{mix-blend-mode:multiply; filter:brightness(.99) saturate(.97)}
 /* 클로버 뿡빵이 + 모니터 화면 애니메이션 */
 /* ---------- 비서실: 네 명 분업 + 사장님 자리 보고 ---------- */
